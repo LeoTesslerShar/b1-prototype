@@ -198,8 +198,8 @@ table.day{width:100%;border-collapse:separate;border-spacing:0 5px;padding:0 10p
 .day tr.urg td:last-child{border-inline-end-width:2px}
 .day tr.uw td{--rb:#fff4f3;--bc:#e58a80;color:var(--red)!important;border-style:dashed;border-inline-width:0;height:30px;color:var(--m);font-size:13px}
 .day tr.uw td:first-child{border-inline-start:8px solid #e58a80}.day tr.uw td:last-child,.day tr.fr td:last-child{border-inline-end:1px dashed var(--bc)}
-.day tr.fr td{--rb:transparent;--bc:#c9d0d8;border-style:dashed;border-inline-width:0}
-.day tr.fr td:first-child{border-inline-start:1px dashed #c9d0d8}
+.day tr.fr td{--rb:#dff4f9;--bc:#0891b2;border-top-width:2px;border-bottom-width:2px;border-inline-width:0}
+.day tr.fr td:first-child{border-inline-start:8px solid #0891b2}.day tr.fr td:last-child{border-inline-end:2px solid #0891b2!important}
 .day .t{font-weight:700}
 .day .est{color:var(--m)}.day .est.late{color:var(--amb);font-weight:700}
 .day .nm b{font-weight:700}.day .nm small{color:var(--m)}
@@ -210,7 +210,7 @@ table.day{width:100%;border-collapse:separate;border-spacing:0 5px;padding:0 10p
 .day .nt{font-size:13px;color:var(--m);max-width:260px}
 .day .nt.app{color:var(--pur)}
 .day .nt.u{color:var(--red)}
-.day .free{color:var(--a);border:1px dashed var(--a);background:#fff;border-radius:7px;padding:3px 10px;font-size:13px}
+.day .free{color:#fff;border:0;background:#0891b2;border-radius:7px;padding:5px 12px;font-size:13.5px;font-weight:700}.day .free:hover{background:#0e7490}
 .feed{overflow-y:auto;flex:1;padding:8px 10px;display:flex;flex-direction:column;gap:8px}
 .fi{border:1px solid var(--l);border-radius:10px;padding:9px 11px;background:#fff}
 .fi.new{border-color:var(--a);box-shadow:0 0 0 2px var(--a2)}
@@ -602,7 +602,7 @@ function sRender(){
    <button class="sbtn red" data-urgent="1">+ פנייה דחופה</button>
   </div>
   <div class="work">
-   <section class="panel"><header><h2>יומן המשמרת</h2><div class="legend"><span><i style="width:10px;height:14px;border-radius:3px;background:#aab3bd;display:inline-block"></i>טרם הגיע</span><span><i style="width:10px;height:14px;border-radius:3px;background:var(--ok);display:inline-block"></i>הגיע</span><span><i style="width:10px;height:14px;border-radius:3px;background:var(--blu);display:inline-block"></i>בחדר</span><span><i style="width:10px;height:14px;border-radius:3px;background:var(--pur);display:inline-block"></i>יאחר</span><span><i style="width:10px;height:14px;border-radius:3px;background:var(--red);display:inline-block"></i>דחוף (מסגרת אדומה)</span><span><i style="width:10px;height:14px;border-radius:3px;border:1.5px dashed #e58a80;background:#fff4f3;display:inline-block"></i>חלון דחוף פנוי</span><span>שעה בכתום = משוער אחרי עיכוב</span></div></header>
+   <section class="panel"><header><h2>יומן המשמרת</h2><div class="legend"><span><i style="width:10px;height:14px;border-radius:3px;background:#aab3bd;display:inline-block"></i>טרם הגיע</span><span><i style="width:10px;height:14px;border-radius:3px;background:var(--ok);display:inline-block"></i>הגיע</span><span><i style="width:10px;height:14px;border-radius:3px;background:var(--blu);display:inline-block"></i>בחדר</span><span><i style="width:10px;height:14px;border-radius:3px;background:var(--pur);display:inline-block"></i>יאחר</span><span><i style="width:10px;height:14px;border-radius:3px;background:var(--red);display:inline-block"></i>דחוף (מסגרת אדומה)</span><span><i style="width:10px;height:14px;border-radius:3px;border:1.5px dashed #e58a80;background:#fff4f3;display:inline-block"></i>חלון דחוף פנוי</span><span><i style="width:10px;height:14px;border-radius:3px;background:#0891b2;display:inline-block"></i>שעה פנויה לקביעה</span><span>שעה בכתום = משוער אחרי עיכוב</span></div></header>
     <div class="tbl"><table class="day"><thead><tr><th style="width:62px">שעה</th><th style="width:70px">משוער</th><th>מטופל</th><th style="width:110px">מצב</th><th>הערה</th><th style="width:120px"></th></tr></thead><tbody>${S.rows.map(sRow).join('')}</tbody></table></div></section>
    <section class="panel"><header><h2>פניות ועדכונים</h2><span class="tag-b">${S.feed.filter(f=>f.open).length} פתוחות</span></header>
     <div class="feed">${S.feed.map(f=>`<div class="fi ${f.k} ${f.n?'new':''}" style="${f.open?'':'opacity:.6'}"><div class="h"><span>${f.src}</span><span>${f.tm}</span></div><b>${f.h}</b><p>${f.x}</p>${f.open&&f.btn?`<button class="sbtn ${f.k==='urg'?'red':''}" data-feed="${f.id}">${f.btn}</button>`:f.open?'':'<span class="tag-b">✓ טופל</span>'}</div>`).join('')}</div></section>
