@@ -1,0 +1,663 @@
+<!DOCTYPE html>
+<html lang="he" dir="rtl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>אב־טיפוס ניהול תורים B1</title>
+<meta name="claude:search" content="אב־טיפוס לחיץ של שני ממשקים לניהול תורים במרפאה: אפליקציית מטופלת בנייד בסגנון שיחה עם המרפאה, ומסך יומן משמרת למזכירה בדסקטופ. אפשר לקבוע תור, לראות הוראות אחרי ביקור, לקבל עדכון עיכוב ולענות, ובצד המזכירה לעדכן עיכוב ולתעד פנייה דחופה. פרויקט בקורס UI/UX.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Heebo:wght@400;500;700;800&display=swap" rel="stylesheet">
+<style>
+:root{color-scheme:light dark;--bg:light-dark(#eef1f5,#12161c);--ink:light-dark(#18202a,#e8edf3);--mut:light-dark(#5b6673,#9aa6b4);--card:light-dark(#fff,#1b222b);--line:light-dark(#d9dfe6,#2c3642)}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.5 Heebo,Arial,sans-serif;overflow-x:clip}
+button,input,select,textarea{font:inherit;color:inherit}
+button{cursor:pointer}
+:focus-visible{outline:3px solid #f59e0b;outline-offset:2px}
+.hide{display:none!important}
+
+/* ---------- landing ---------- */
+#home{max-width:1100px;margin:0 auto;padding:40px 20px 60px}
+#home h1{font-size:clamp(30px,5vw,46px);line-height:1.08;margin:0 0 10px;font-weight:800}
+#home .lead{color:var(--mut);max-width:62ch;margin:0 0 28px}
+.picks{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,320px),1fr));gap:20px}
+.pick{display:block;text-decoration:none;color:inherit;background:var(--card);border:1px solid var(--line);border-radius:18px;overflow:hidden}
+.pick .art{height:210px;display:flex;align-items:flex-end;justify-content:center;padding-top:24px}
+.pick.pt .art{background:#1f56c3}.pick.sc .art{background:#0f766e}
+.pick .txt{padding:18px 20px 22px}
+.pick h2{margin:0 0 4px;font-size:22px}
+.pick p{margin:0;color:var(--mut)}
+.pick:hover{border-color:#1f56c3}
+.mini-ph{width:150px;height:190px;background:#fff;border-radius:18px 18px 0 0;padding:12px 10px;display:flex;flex-direction:column;gap:7px}
+.mini-ph i{display:block;height:22px;border-radius:9px;background:#e8eef9}.mini-ph i.o{background:#dcf5d9;margin-inline-start:30px}.mini-ph i.w{background:#fdecc8;height:34px}
+.mini-ds{width:78%;height:170px;background:#fff;border-radius:10px 10px 0 0;padding:10px;display:grid;gap:6px;grid-template-rows:22px repeat(5,1fr)}
+.mini-ds i{display:block;border-radius:4px;background:#eef2f6}.mini-ds i.h{background:#d7efe9}.mini-ds i.r{background:#fde2e2}
+.howto{margin-top:30px;display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,300px),1fr));gap:20px}
+.howto div{background:var(--card);border:1px solid var(--line);border-radius:14px;padding:16px 18px}
+.howto h3{margin:0 0 6px;font-size:17px}.howto ol{margin:0;padding-inline-start:20px;color:var(--mut)}
+.foot{margin-top:26px;color:var(--mut);font-size:13px}
+
+/* ---------- shells ---------- */
+.shell{min-height:100vh;display:flex;flex-direction:column;align-items:center;padding:16px 12px 30px}
+.topnav{width:100%;max-width:1440px;display:flex;gap:10px;align-items:center;justify-content:space-between;margin-bottom:12px;font-size:14px;flex-wrap:wrap}
+.topnav a{color:inherit}
+.topnav .proto{color:var(--mut)}
+.navbtn{border:1px solid var(--line);background:var(--card);border-radius:999px;padding:6px 14px;text-decoration:none}
+
+/* ================= PATIENT (mobile) ================= */
+.pwrap{display:flex;gap:24px;align-items:flex-start;justify-content:center;flex-wrap:wrap}
+.device{width:390px;height:844px;border-radius:52px;background:#111;padding:12px;box-shadow:0 20px 50px #0003;flex:none}
+.ps{--p:#1f56c3;--p2:#e7eefb;--chat:#f3efe7;--out:#d9f5d3;--amb:#9a5b00;--amb2:#fdf0d5;--ok:#15803d;--ok2:#e2f5e8;--red:#b42318;--red2:#fde7e5;--t:#17202b;--m:#5e6875;--l:#e2e6ec;
+ color:var(--t);background:#fff;width:366px;height:820px;border-radius:40px;overflow:hidden;position:relative;display:flex;flex-direction:column;font-size:16px;line-height:1.45;color-scheme:light}
+.ps .status{height:44px;flex:none;display:flex;justify-content:space-between;align-items:center;padding:6px 28px 0;font-size:14px;font-weight:700}
+.ps .hdr{flex:none;display:flex;align-items:center;gap:10px;padding:6px 14px 10px;border-bottom:1px solid var(--l);background:#fff}
+.ps .back{border:0;background:none;font-size:24px;width:44px;height:44px;margin-inline-start:-8px;color:var(--p)}
+.ps .av{width:40px;height:40px;border-radius:50%;background:var(--p);color:#fff;display:grid;place-items:center;font-weight:800;flex:none}
+.ps .hdr b{display:block;font-size:17px;line-height:1.2}.ps .hdr small{color:var(--m);font-size:13px}
+.ps .main{flex:1;overflow-y:auto;overscroll-behavior:contain}
+.ps .tabs{flex:none;display:grid;grid-template-columns:repeat(3,1fr);border-top:1px solid var(--l);padding:4px 6px 22px;background:#fff}
+.ps .tabs button{border:0;background:none;padding:8px 2px 2px;font-size:13px;color:var(--m);display:flex;flex-direction:column;align-items:center;gap:2px;min-height:52px;position:relative}
+.ps .tabs button.on{color:var(--p);font-weight:700}
+.ps .tabs svg{width:24px;height:24px}
+.ps .dot{position:absolute;top:4px;left:calc(50% - 18px);background:var(--red);color:#fff;font-size:11px;border-radius:9px;min-width:18px;height:18px;display:grid;place-items:center;padding:0 4px}
+/* chat */
+.chat{background:var(--chat);min-height:100%;padding:10px 10px 14px;display:flex;flex-direction:column;gap:8px}
+.daysep{align-self:center;background:#fff;color:var(--m);font-size:12.5px;border-radius:8px;padding:2px 10px;margin:6px 0;box-shadow:0 1px 0 #0000000d}
+.bub{max-width:86%;background:#fff;border-radius:14px;border-start-start-radius:4px;padding:9px 11px 6px;box-shadow:0 1px 0 #0000000f;align-self:flex-start}
+.bub.out{background:var(--out);align-self:flex-end;border-start-start-radius:14px;border-start-end-radius:4px}
+.bub .tm{display:block;text-align:end;font-size:11.5px;color:var(--m);margin-top:2px}
+.bub .who{font-size:13px;color:var(--p);font-weight:700;display:block}
+.bub p{margin:0 0 4px}
+.bub.warn{border-inline-start:4px solid var(--amb)}
+.ref{border:1px solid var(--l);border-radius:11px;padding:9px 10px;margin:7px 0 2px;background:#fbfcfd}
+.ref b{display:block}
+.route{display:inline-flex;align-items:center;gap:5px;font-size:13px;font-weight:700;border-radius:7px;padding:1px 8px;margin:4px 0 6px}
+.route.tel{background:var(--amb2);color:var(--amb)}.route.app{background:var(--p2);color:var(--p)}.route.done{background:var(--ok2);color:var(--ok)}
+.pbtn{display:flex;align-items:center;justify-content:center;gap:6px;width:100%;min-height:44px;border:0;border-radius:11px;background:var(--p);color:#fff;font-weight:700;font-size:15.5px;padding:8px 12px}
+.pbtn.sec{background:#fff;color:var(--p);border:1.5px solid var(--p)}
+.pbtn.tel{background:var(--amb)}
+.pbtn.dang{background:#fff;color:var(--red);border:1.5px solid var(--red)}
+.pbtn[disabled]{opacity:.45;cursor:default}
+.qr{display:flex;flex-wrap:wrap;gap:6px;justify-content:flex-end;align-self:flex-end;max-width:92%}
+.qr button{border:1.5px solid var(--p);background:#fff;color:var(--p);border-radius:20px;min-height:40px;padding:6px 14px;font-weight:700;font-size:15px}
+.qr button.can{border-color:var(--red);color:var(--red)}
+.pin{position:sticky;top:0;z-index:2;background:#fff;border-bottom:1px solid var(--l);padding:9px 14px;display:flex;gap:10px;align-items:center;font-size:14.5px}
+.pin .big{font-size:22px;font-weight:800;color:var(--p);line-height:1}
+.pin.dl .big{color:var(--amb)}
+.pin small{color:var(--m);display:block;font-size:12.5px}
+.compose{flex:none;background:#fff;border-top:1px solid var(--l);padding:8px 12px;font-size:13px;color:var(--m);display:flex;gap:8px;align-items:center}
+.compose button{flex:none;border:1.5px solid var(--p);color:var(--p);background:#fff;border-radius:18px;padding:5px 12px;font-weight:700;font-size:14px;min-height:36px}
+/* lists */
+.pg{padding:14px}
+.pg h2{font-size:22px;margin:4px 0 12px;line-height:1.2}
+.pg h3{font-size:15px;color:var(--m);margin:18px 0 8px;font-weight:500}
+.it{background:#fff;border:1px solid var(--l);border-radius:14px;padding:12px;margin-bottom:10px}
+.it .row{display:flex;justify-content:space-between;gap:8px;align-items:flex-start}
+.it b{font-size:16.5px}
+.it .sub{color:var(--m);font-size:14px}
+.it .acts{display:flex;gap:8px;margin-top:10px}
+.it .acts .pbtn{min-height:40px;font-size:14.5px}
+.chip{display:inline-block;font-size:12.5px;font-weight:700;border-radius:7px;padding:1px 8px;white-space:nowrap}
+.chip.ok{background:var(--ok2);color:var(--ok)}.chip.dl{background:var(--amb2);color:var(--amb)}.chip.x{background:#eef0f3;color:var(--m)}.chip.p{background:var(--p2);color:var(--p)}
+.svc{display:flex;align-items:center;gap:12px;width:100%;text-align:start;background:#fff;border:1px solid var(--l);border-radius:14px;padding:12px;margin-bottom:10px;min-height:64px}
+.svc .ic{width:42px;height:42px;border-radius:12px;background:var(--p2);color:var(--p);display:grid;place-items:center;flex:none;font-weight:800}
+.svc span{flex:1}.svc small{display:block;color:var(--m);font-size:13.5px}
+.search{width:100%;border:1px solid var(--l);border-radius:12px;padding:10px 12px;font-size:16px;background:#f6f7f9;margin-bottom:12px}
+.fchips{display:flex;gap:6px;overflow-x:auto;padding-bottom:4px;margin-bottom:8px}
+.fchips button{flex:none;border:1px solid var(--l);background:#fff;border-radius:18px;padding:5px 12px;font-size:14px;min-height:36px}
+.fchips button.on{background:var(--p);border-color:var(--p);color:#fff}
+.day{margin-bottom:14px}
+.day b{display:block;font-size:15px;margin-bottom:6px}
+.slots{display:flex;flex-wrap:wrap;gap:7px}
+.slots button{border:1.5px solid var(--l);background:#fff;border-radius:10px;min-width:70px;min-height:44px;font-size:16px;font-weight:700;color:var(--p)}
+.slots small{display:block;font-size:11.5px;color:var(--m);font-weight:400;line-height:1.1}
+.note{background:var(--amb2);color:#5b3a00;border-radius:12px;padding:10px 12px;font-size:14.5px;margin-bottom:12px}
+.note.i{background:var(--p2);color:#173d86}
+.ins{display:flex;gap:10px;background:#fff;border:1px solid var(--l);border-radius:14px;padding:12px;margin-bottom:10px}
+.ins input{width:22px;height:22px;flex:none;margin-top:3px;accent-color:var(--ok)}
+.ins.done b{text-decoration:line-through;color:var(--m)}
+.ins .sub{color:var(--m);font-size:14px}
+.ins .when{font-size:13px;font-weight:700;color:var(--p)}
+/* sheets */
+.scrim{position:absolute;inset:0;background:#0006;z-index:20;display:flex;align-items:flex-end}
+.sheet{background:#fff;width:100%;border-radius:22px 22px 0 0;padding:10px 16px 30px;max-height:88%;overflow-y:auto}
+.sheet .grab{width:40px;height:5px;border-radius:3px;background:#d0d5dc;margin:0 auto 12px}
+.sheet h3{margin:0 0 8px;font-size:19px}
+.sheet dl{display:grid;grid-template-columns:auto 1fr;gap:4px 12px;margin:0 0 12px;font-size:15px}
+.sheet dt{color:var(--m)}.sheet dd{margin:0;font-weight:700}
+.sheet .btns{display:grid;gap:8px;margin-top:12px}
+.sheet textarea,.sheet select{width:100%;border:1px solid var(--l);border-radius:10px;padding:9px 10px;font-size:16px;background:#fff}
+.sheet label{display:block;font-size:14px;color:var(--m);margin:8px 0 4px}
+.callscr{position:absolute;inset:0;z-index:30;background:#16324f;color:#fff;display:flex;flex-direction:column;align-items:center;padding:90px 24px 40px;text-align:center}
+.callscr .num{font-size:38px;font-weight:800;direction:ltr}
+.callscr p{opacity:.85}
+.callscr .pbtn{margin-top:auto}
+.toast{position:absolute;bottom:96px;left:14px;right:14px;background:#17202b;color:#fff;border-radius:12px;padding:10px 14px;font-size:14.5px;z-index:40;display:flex;justify-content:space-between;gap:10px}
+.toast button{background:none;border:0;color:#9cc3ff;font-weight:700}
+/* facilitator */
+.fac{width:270px;background:var(--card);border:1px solid var(--line);border-radius:16px;padding:14px;font-size:14px}
+.fac h3{margin:0 0 4px;font-size:16px}.fac p{margin:0 0 10px;color:var(--mut);font-size:13px}
+.fac button{display:block;width:100%;text-align:start;border:1px solid var(--line);background:transparent;border-radius:10px;padding:8px 10px;margin-bottom:6px;min-height:40px}
+.fac button b{color:#1f56c3}
+.fac .reset{color:#b42318}
+@media (max-width:640px){
+ .shell.pt{padding:0}.shell.pt .topnav{display:none}
+ .device{width:100%;height:100dvh;border-radius:0;padding:0;box-shadow:none}
+ .ps{width:100%;height:100dvh;border-radius:0}
+ .ps .status{display:none}
+ .fac{position:fixed;bottom:84px;left:8px;width:auto;max-width:calc(100% - 16px);z-index:50;padding:8px}
+ .fac:not(.open) > :not(.facT){display:none}
+}
+.facT{display:none}
+@media (max-width:640px){.facT{display:block;border:0!important;margin:0!important;padding:4px 8px!important;min-height:0!important;font-size:12px}}
+
+/* ================= SECRETARY (desktop) ================= */
+.sfit{width:100%;max-width:1440px;overflow:hidden}
+.ss{--a:#0f766e;--a2:#dff3ef;--t:#18212b;--m:#5f6a76;--l:#dfe4ea;--bg:#f5f7f9;--amb:#a15c00;--amb2:#fff1d6;--red:#b42318;--red2:#fde8e6;--ok:#15803d;--ok2:#e3f4e8;--blu:#1f56c3;--blu2:#e7eefb;--pur:#6d3fb0;--pur2:#f0e9fa;
+ width:1440px;height:900px;background:var(--bg);color:var(--t);font-size:14px;line-height:1.45;display:flex;flex-direction:column;transform-origin:top right;position:relative;overflow:hidden;color-scheme:light;font-variant-numeric:tabular-nums;border-radius:10px;box-shadow:0 14px 40px #0002}
+.ss .bar{flex:none;height:56px;background:#fff;border-bottom:1px solid var(--l);display:flex;align-items:center;gap:18px;padding:0 20px}
+.ss .logo{font-weight:800;font-size:17px;color:var(--a)}
+.ss .bar .crumbs{color:var(--m)}
+.ss .bar .sp{flex:1}
+.ss .bar input{width:260px;border:1px solid var(--l);border-radius:8px;padding:7px 10px;background:var(--bg)}
+.ss .user{display:flex;align-items:center;gap:8px;color:var(--m)}
+.ss .user i{width:30px;height:30px;border-radius:50%;background:var(--a2);color:var(--a);display:grid;place-items:center;font-style:normal;font-weight:800}
+.shift{flex:none;margin:14px 20px 0;background:#fff;border:1px solid var(--l);border-radius:12px;padding:12px 16px;display:flex;align-items:center;gap:22px}
+.doc{display:flex;align-items:center;gap:10px}
+.doc .st{width:12px;height:12px;border-radius:50%;background:#9aa4af}
+.doc.in .st{background:var(--ok)}
+.doc b{font-size:16px;display:block;line-height:1.2}.doc small{color:var(--m)}
+.sbtn{border:1px solid var(--l);background:#fff;border-radius:8px;padding:6px 12px;min-height:36px;font-weight:500}
+.sbtn:hover{border-color:var(--a)}
+.sbtn.pri{background:var(--a);border-color:var(--a);color:#fff;font-weight:700}
+.sbtn.red{background:var(--red);border-color:var(--red);color:#fff;font-weight:700}
+.delay{display:flex;align-items:center;gap:6px}
+.delay .lab{color:var(--m);margin-inline-end:4px}
+.delay button{border:1px solid var(--l);background:#fff;border-radius:8px;min-width:56px;min-height:36px;font-weight:700}
+.delay button.on{background:var(--amb2);border-color:var(--amb);color:var(--amb)}
+.delay button.on.z{background:var(--ok2);border-color:var(--ok);color:var(--ok)}
+.sent{color:var(--ok);font-weight:500;font-size:13px}
+.kpis{display:flex;gap:18px;color:var(--m)}.kpis b{color:var(--t);font-size:16px;display:block;line-height:1.1}
+.work{flex:1;display:grid;grid-template-columns:minmax(0,1fr) 360px;gap:14px;padding:14px 20px 16px;min-height:0}
+.panel{background:#fff;border:1px solid var(--l);border-radius:12px;display:flex;flex-direction:column;min-height:0}
+.panel>header{display:flex;align-items:center;justify-content:space-between;padding:10px 14px;border-bottom:1px solid var(--l)}
+.panel>header h2{margin:0;font-size:16px}
+.tbl{overflow-y:auto;flex:1}
+table.day{width:100%;border-collapse:collapse}
+.day th{position:sticky;top:0;background:#fafbfc;text-align:start;font-weight:500;color:var(--m);font-size:13px;padding:7px 10px;border-bottom:1px solid var(--l);z-index:1}
+.day td{padding:6px 10px;border-bottom:1px solid #eef1f4;vertical-align:middle;height:42px}
+.day tr.uw td{background:#fbfcfd;height:30px;color:var(--m);font-size:13px}
+.day tr.cur td{background:#f1f8f6}
+.day tr.done td{color:#8a949e}
+.day tr.urg td:first-child{box-shadow:inset -4px 0 0 var(--red)}
+.day .t{font-weight:700}
+.day .est{color:var(--m)}.day .est.late{color:var(--amb);font-weight:700}
+.day .nm b{font-weight:700}.day .nm small{color:var(--m)}
+.pill{display:inline-block;border-radius:6px;padding:1px 8px;font-size:12.5px;font-weight:700;white-space:nowrap}
+.pill.w{background:#eef1f4;color:var(--m)}.pill.a{background:var(--ok2);color:var(--ok)}.pill.r{background:var(--blu2);color:var(--blu)}.pill.l{background:var(--pur2);color:var(--pur)}.pill.u{background:var(--red2);color:var(--red)}.pill.f{background:#eef1f4;color:#8a949e}.pill.n{background:var(--a2);color:var(--a)}
+.day .act button{border:1px solid var(--l);background:#fff;border-radius:7px;padding:3px 10px;min-height:30px;font-size:13px}
+.day .act button:hover{border-color:var(--a);color:var(--a)}
+.day .nt{font-size:13px;color:var(--m);max-width:260px}
+.day .nt.app{color:var(--pur)}
+.day .nt.u{color:var(--red)}
+.day .free{color:var(--a);border:1px dashed var(--a);background:#fff;border-radius:7px;padding:3px 10px;font-size:13px}
+.feed{overflow-y:auto;flex:1;padding:8px 10px;display:flex;flex-direction:column;gap:8px}
+.fi{border:1px solid var(--l);border-radius:10px;padding:9px 11px;background:#fff}
+.fi.new{border-color:var(--a);box-shadow:0 0 0 2px var(--a2)}
+.fi .h{display:flex;justify-content:space-between;gap:8px;font-size:12.5px;color:var(--m)}
+.fi b{display:block;margin:2px 0}
+.fi p{margin:0 0 6px;color:#38434f}
+.fi.urg{border-inline-start:4px solid var(--red)}
+.fi.app{border-inline-start:4px solid var(--pur)}
+.fi.sys{border-inline-start:4px solid var(--amb)}
+.drawer{position:absolute;top:0;bottom:0;left:0;width:520px;background:#fff;z-index:20;box-shadow:8px 0 30px #0002;display:flex;flex-direction:column}
+.dscrim{position:absolute;inset:0;background:#0003;z-index:19}
+.drawer header{padding:16px 20px;border-bottom:1px solid var(--l);display:flex;justify-content:space-between;align-items:center}
+.drawer header h2{margin:0;font-size:19px}
+.drawer .x{border:0;background:none;font-size:22px;width:36px;height:36px}
+.drawer form{flex:1;overflow-y:auto;padding:14px 20px}
+.drawer .f{margin-bottom:12px}
+.drawer label.l{display:block;font-weight:700;margin-bottom:4px;font-size:13.5px}
+.drawer input[type=text],.drawer input[type=tel],.drawer textarea,.drawer select{width:100%;border:1px solid var(--l);border-radius:8px;padding:7px 10px;background:#fff}
+.drawer .two{display:grid;grid-template-columns:2fr 1fr 1fr;gap:10px}
+.seg{display:flex;flex-wrap:wrap;gap:6px}
+.seg label{border:1px solid var(--l);border-radius:8px;padding:6px 12px;cursor:pointer;display:flex;align-items:center;gap:6px;min-height:36px}
+.seg input{accent-color:var(--a)}
+.seg label:has(input:checked){border-color:var(--a);background:var(--a2);color:#0b524c;font-weight:700}
+.seg.as label:has(input[value=er]:checked){border-color:var(--red);background:var(--red2);color:var(--red)}
+.mail{background:var(--bg);border-radius:10px;padding:10px 12px;margin-bottom:12px;font-size:13.5px}
+.mail .photo{display:flex;gap:10px;align-items:center;margin-top:6px}
+.err{color:var(--red);font-size:12.5px;margin-top:3px}
+.inv{border-color:var(--red)!important}
+.drawer footer{padding:12px 20px;border-top:1px solid var(--l);display:flex;gap:10px;align-items:center}
+.drawer footer small{color:var(--m);margin-inline-start:auto}
+.preview{background:var(--blu2);border-radius:10px;padding:9px 12px;font-size:13.5px;color:#173d86}
+.stoast{position:absolute;bottom:20px;right:50%;transform:translateX(50%);background:#18212b;color:#fff;border-radius:10px;padding:10px 16px;z-index:30;display:flex;gap:16px;align-items:center}
+.stoast button{background:none;border:0;color:#7ee0cf;font-weight:700}
+.legend{display:flex;gap:10px;flex-wrap:wrap;font-size:12.5px;color:var(--m)}
+.legend span{display:flex;align-items:center;gap:4px}
+.tag-b{font-size:12px;color:var(--m)}
+@media (prefers-reduced-motion:no-preference){.fi.new,.bub.new{animation:pop .35s ease-out}@keyframes pop{from{transform:translateY(6px);opacity:0}}}
+</style>
+</head>
+<body>
+
+<!-- ============ LANDING ============ -->
+<section id="home" class="hide">
+ <h1>ניהול תורים: אב־טיפוס לשני הממשקים</h1>
+ <p class="lead">אב־טיפוס עובד שנבנה מהמחקר שלנו. המטופלת מקבלת את המידע בשיחה עם המרפאה בנייד, והמזכירה מעדכנת עיכוב ומתעדת פנייה דחופה מתוך היומן שלה בדסקטופ.</p>
+ <div class="picks">
+  <a class="pick pt" href="#patient"><div class="art"><div class="mini-ph"><i></i><i class="w"></i><i class="o"></i><i></i><i class="o"></i></div></div>
+   <div class="txt"><h2>ממשק מטופלת · נייד</h2><p>שיחה עם המרפאה: הפניות ואיך קובעים כל אחת, הוראות אחרי הביקור, ועדכון עיכוב ביום התור.</p></div></a>
+  <a class="pick sc" href="#secretary"><div class="art"><div class="mini-ds"><i class="h"></i><i></i><i class="r"></i><i></i><i></i><i></i></div></div>
+   <div class="txt"><h2>ממשק מזכירה · דסקטופ</h2><p>יומן המשמרת עם פס עיכוב בלחיצה אחת, פניות נכנסות ותיעוד פנייה דחופה בתיק.</p></div></a>
+ </div>
+ <div class="howto">
+  <div><h3>מה אפשר לנסות אצל המטופלת</h3><ol><li>לגלות איך קובעים עירוי ברזל ולקבוע אותו</li><li>לקבוע בדיקות דם בצום</li><li>למצוא את ההוראות מהביקור ולשאול שאלה</li><li>בפאנל המנחה: לעבור ליום התור, לקבל עיכוב ולענות</li></ol></div>
+  <div><h3>מה אפשר לנסות אצל המזכירה</h3><ol><li>לסמן שהרופא מתעכב ברבע שעה</li><li>לטפל במייל הדחוף ולשבץ את הילד</li><li>לראות מי ענה שיאחר ולסמן הגעה</li><li>לקבוע תור טלפוני בשעה פנויה</li></ol></div>
+ </div>
+ <p class="foot">אב־טיפוס לקורס UI/UX, קבוצה B1 (גל כהן, ליאו טסלר שר). זו לא מערכת אמיתית: כל השמות, השעות והמקומות בדויים.</p>
+</section>
+
+<!-- ============ PATIENT ============ -->
+<section id="patient" class="shell pt hide">
+ <nav class="topnav"><a class="navbtn" href="#home">→ חזרה לבחירת ממשק</a><span class="proto">ממשק מטופלת · אייפון 390×844</span><a class="navbtn" href="#secretary">לממשק המזכירה</a></nav>
+ <div class="pwrap">
+  <div class="device"><div class="ps" id="ps"></div></div>
+  <aside class="fac" id="fac">
+   <button class="facT" id="facT">פאנל מנחה ▾</button>
+   <h3>פאנל מנחה</h3>
+   <p>לבדיקות משתמשים: מקדם את התרחיש בזמן שהנבדק משתמש בטלפון.</p>
+   <button data-f="day"><b>1.</b> מעבר ליום התור (17.12, 16:50)</button>
+   <button data-f="delay"><b>2.</b> המרפאה שולחת עיכוב של 20 דק׳</button>
+   <button data-f="move"><b>3.</b> התקדמות בתור: שנייה בתור</button>
+   <button data-f="turn"><b>4.</b> התור הגיע: כניסה לחדר</button>
+   <button data-f="reset" class="reset">איפוס להתחלה (אחרי הביקור)</button>
+  </aside>
+ </div>
+</section>
+
+<!-- ============ SECRETARY ============ -->
+<section id="secretary" class="shell hide">
+ <nav class="topnav"><a class="navbtn" href="#home">→ חזרה לבחירת ממשק</a><span class="proto">ממשק מזכירה · דסקטופ 1440×900 (מוקטן לפי רוחב החלון)</span><span><a class="navbtn" href="#patient">לממשק המטופלת</a> <button class="navbtn" id="sreset">איפוס</button></span></nav>
+ <div class="sfit" id="sfit"><div class="ss" id="ss"></div></div>
+</section>
+
+<script>
+{
+const $=s=>document.querySelector(s);
+const esc=s=>String(s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+const ico={
+ chat:'<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M4 5h16v11H9l-5 4z"/></svg>',
+ cal:'<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="3" y="5" width="18" height="16" rx="2"/><path d="M3 10h18M8 3v4M16 3v4"/></svg>',
+ plus:'<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="12" r="9"/><path d="M12 8v8M8 12h8"/></svg>',
+ phone:'<svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2"><path d="M5 4h4l2 5-3 2a11 11 0 0 0 5 5l2-3 5 2v4a2 2 0 0 1-2 2A16 16 0 0 1 3 6a2 2 0 0 1 2-2"/></svg>'
+};
+
+/* ======================= PATIENT ======================= */
+const SVC=[
+ {id:'gp',ic:'מל',name:'רופאת משפחה',sub:'ד״ר מיכל לוי · מרפאת גבעתיים',route:'app'},
+ {id:'blood',ic:'בד',name:'בדיקות דם',sub:'ספירת דם ופריטין · בצום 12 שעות',route:'app',prep:'צום 12 שעות: לא לאכול משעה 19:30 בערב שלפני. מים מותר.'},
+ {id:'iron',ic:'עי',name:'עירוי ברזל',sub:'מרפאת אחיות · דרושה הפניה',route:'tel'},
+ {id:'flu',ic:'חס',name:'חיסון שפעת',sub:'מרפאת אחיות · בלי הפניה',route:'app'}
+];
+const SLOTS={
+ blood:[{d:'יום ד׳ 16.12',p:'גבעתיים, כצנלסון 40',t:['07:10','07:40','08:20']},{d:'יום ה׳ 17.12',p:'גבעתיים, כצנלסון 40',t:['07:00','07:30','09:10']},{d:'יום ה׳ 17.12',p:'רמת גן, ביאליק 12',t:['07:20','08:00']},{d:'יום א׳ 20.12',p:'גבעתיים, כצנלסון 40',t:['07:50','08:30','09:20']}],
+ gp:[{d:'יום א׳ 3.1',p:'ד״ר מיכל לוי, גבעתיים',t:['08:40','12:10','16:30']},{d:'יום ב׳ 4.1',p:'ד״ר מיכל לוי, גבעתיים',t:['09:00','17:20']},{d:'יום ג׳ 5.1',p:'ד״ר מיכל לוי, גבעתיים',t:['10:30','11:50','18:10']}],
+ flu:[{d:'יום ד׳ 16.12',p:'מרפאת אחיות, גבעתיים',t:['10:00','10:15','13:45']},{d:'יום א׳ 20.12',p:'מרפאת אחיות, גבעתיים',t:['08:15','11:30']}]
+};
+const P0=()=>({tab:'chat',scr:null,svc:null,filter:'all',sheet:null,call:false,toast:null,day:0,unread:0,
+ msgs:[
+  {t:'sep',x:'יום ב׳ 14.12'},
+  {t:'in',k:'summary',tm:'11:52'},
+  {t:'in',k:'refs',tm:'11:52'}
+ ],
+ appts:[{id:'ortho',svc:'אורתופדיה · ד״ר אורי כהן',when:'יום ה׳ 17.12 · 17:30',where:'מרכז רפואי גבעתיים, קומה 2',st:'ok'}],
+ ins:[
+  {id:'blood',w:'עד 21.12',b:'בדיקות דם בצום',s:'ספירת דם ופריטין, לפני העירוי. 12 שעות בלי אוכל.',done:false,act:'blood'},
+  {id:'pill',w:'כל בוקר, עד העירוי',b:'כדור ברזל, אחד ביום',s:'על קיבה ריקה, חצי שעה לפני ארוחת הבוקר. לא יחד עם קפה או תה.',done:false},
+  {id:'iron',w:'אחרי תוצאות הבדיקות',b:'עירוי ברזל במרפאת האחיות',s:'קובעים רק בטלפון במוקד ‎*3555.',done:false,act:'iron'},
+  {id:'ctl',w:'בעוד 3 שבועות, סביב 4.1',b:'ביקורת אצל ד״ר לוי עם התוצאות',s:'כדאי לקבוע אחרי שתוצאות הדם מגיעות.',done:false,act:'gp'}
+ ],
+ booked:{},q:0,dl:null,pos:null});
+let P=P0();
+
+function pMsg(m){
+ if(m.t==='sep') return `<div class="daysep">${m.x}</div>`;
+ if(m.t==='out') return `<div class="bub out${m.n?' new':''}"><p>${esc(m.x)}</p><span class="tm">${m.tm} ✓✓</span></div>`;
+ if(m.t==='qr') return m.used?'':`<div class="qr">${m.opts.map((o,i)=>`<button class="${o.c||''}" data-qr="${i}" data-m="${P.msgs.indexOf(m)}">${o.x}</button>`).join('')}</div>`;
+ let h='';
+ if(m.k==='summary') h=`<span class="who">ד״ר מיכל לוי</span><p>סיכום הביקור מהיום מוכן. כתבתי את מה שסיכמנו כרשימה, עם תאריכים, כדי שלא תצטרכי לזכור הכול.</p>
+  <div class="ref"><b>4 הוראות להמשך</b><span class="sub" style="font-size:14px;color:var(--m)">בדיקות דם · כדור ברזל · עירוי · ביקורת</span><div style="margin-top:8px"><button class="pbtn sec" data-go="instr">לרשימת ההוראות</button></div></div>`;
+ else if(m.k==='refs'){
+  const ib=P.booked.iron,bb=P.booked.blood;
+  h=`<p>אלה ההפניות מהביקור, ואיך קובעים כל אחת:</p>
+  <div class="ref"><b>עירוי ברזל</b>${ib?`<span class="route done">✓ נקבע: ${ib}</span>`:`<span class="route tel">${ico.phone} קובעים רק בטלפון במוקד</span>
+   <button class="pbtn tel" data-call="1">${ico.phone} חיוג למוקד ‎*3555</button>`}</div>
+  <div class="ref"><b>בדיקות דם (לפני העירוי)</b>${bb?`<span class="route done">✓ נקבע: ${bb}</span>`:`<span class="route app">אפשר לקבוע כאן באפליקציה</span>
+   <button class="pbtn" data-book="blood">לבחירת תור</button>`}</div>`;
+ }
+ else if(m.k==='txt') h=(m.who?`<span class="who">${m.who}</span>`:'')+`<p>${m.x}</p>`;
+ return `<div class="bub${m.w?' warn':''}${m.n?' new':''}">${h}<span class="tm">${m.tm}</span></div>`;
+}
+function pChat(){
+ let pin='';
+ if(P.day){
+  const dl=P.dl, pos=P.pos;
+  pin=`<div class="pin ${dl?'dl':''}"><div><div class="big">${pos?pos.est:'17:30'}</div></div><div><b>${P.turn?'נכנסים עכשיו · חדר 3':pos?`את ${pos.n} בתור`:'התור שלך היום'}</b><small>ד״ר אורי כהן · ${dl?`עיכוב של כ־${dl} דק׳`:'לפי הזמנים'}${P.cancel?' · בוטל':''}</small></div></div>`;
+  if(P.cancel) pin='';
+ }
+ return pin+`<div class="chat" id="chatbox">${P.msgs.map(pMsg).join('')}</div>`;
+}
+function pAppts(){
+ const L=P.appts.map(a=>`<div class="it"><div class="row"><div><b>${a.svc}</b><div class="sub">${a.when}</div><div class="sub">${a.where}</div></div>
+  ${a.st==='x'?'<span class="chip x">בוטל</span>':a.st==='tel'?'<span class="chip ok">נקבע במוקד</span>':P.day&&a.id==='ortho'&&P.dl?`<span class="chip dl">עיכוב ${P.dl} דק׳</span>`:'<span class="chip ok">מאושר</span>'}</div>
+  ${a.prep?`<div class="note" style="margin:8px 0 0">${a.prep}</div>`:''}
+  ${a.st==='x'?'':`<div class="acts"><button class="pbtn sec" data-move="${a.id}">הזזה</button><button class="pbtn dang" data-cancel="${a.id}">ביטול</button></div>`}</div>`).join('');
+ return `<div class="pg"><h2>התורים שלי</h2>${L}<button class="pbtn sec" data-tab="new">+ קביעת תור חדש</button></div>`;
+}
+function pNew(){
+ const q=(P.q||'').trim();
+ const list=SVC.filter(s=>!q||s.name.includes(q)||s.sub.includes(q));
+ return `<div class="pg"><h2>קביעת תור</h2>
+  <input class="search" id="svcq" placeholder="חיפוש שירות, למשל: עירוי" value="${esc(P.q||'')}" aria-label="חיפוש שירות">
+  <h3>מההפניות והרופאים שלך</h3>
+  ${list.map(s=>`<button class="svc" data-svc="${s.id}"><div class="ic">${s.ic}</div><span><b>${s.name}</b><small>${s.sub}</small></span>${s.route==='tel'?'<span class="chip dl">בטלפון בלבד</span>':'<span class="chip p">באפליקציה</span>'}</button>`).join('')||'<p style="color:var(--m)">לא נמצא שירות. נסי מילה אחרת.</p>'}
+ </div>`;
+}
+function pBook(){
+ const s=SVC.find(x=>x.id===P.svc);const days=SLOTS[s.id];
+ const places=[...new Set(days.map(d=>d.p.split(',')[0]))];
+ const f=P.filter;
+ return `<div class="pg"><h2>${s.name}</h2>
+  ${s.prep?`<div class="note"><b>הכנה:</b> ${s.prep}</div>`:''}
+  ${places.length>1?`<div class="fchips"><button class="${f==='all'?'on':''}" data-flt="all">כל המקומות</button>${places.map(p=>`<button class="${f===p?'on':''}" data-flt="${p}">${p}</button>`).join('')}</div>`:''}
+  ${days.filter(d=>f==='all'||d.p.startsWith(f)).map((d,i)=>`<div class="day"><b>${d.d}</b><span class="sub" style="font-size:13.5px;color:var(--m)">${d.p}</span><div class="slots" style="margin-top:6px">${d.t.map(t=>`<button data-slot="${days.indexOf(d)}|${t}">${t}</button>`).join('')}</div></div>`).join('')}
+ </div>`;
+}
+function pInstr(){
+ const n=P.ins.filter(i=>i.done).length;
+ return `<div class="pg"><h2>הוראות מהביקור</h2>
+  <div class="note i">ד״ר מיכל לוי · 14.12 · בוצעו ${n} מתוך ${P.ins.length}</div>
+  ${P.ins.map(i=>`<label class="ins${i.done?' done':''}"><input type="checkbox" data-ins="${i.id}" ${i.done?'checked':''}><div><div class="when">${i.w}</div><b>${i.b}</b><div class="sub">${i.s}</div>
+   ${i.act&&!i.done?(i.act==='iron'?(P.booked.iron?`<span class="route done">✓ נקבע: ${P.booked.iron}</span>`:`<button class="pbtn tel" style="margin-top:8px" data-call="1">${ico.phone} חיוג למוקד ‎*3555</button>`):(P.booked[i.act]?`<span class="route done">✓ נקבע: ${P.booked[i.act]}</span>`:`<button class="pbtn sec" style="margin-top:8px" data-book="${i.act}">קביעת תור</button>`)):''}</div></label>`).join('')}
+  <button class="pbtn sec" data-sheet="ask">לא הבנתי משהו? לשאלה קצרה לרופאה</button>
+ </div>`;
+}
+function pSheet(){
+ const s=P.sheet;if(!s)return '';
+ let h='';
+ if(s.k==='slot'){const sv=SVC.find(x=>x.id===s.svc);
+  h=`<h3>לקבוע את התור?</h3><dl><dt>שירות</dt><dd>${sv.name}</dd><dt>מתי</dt><dd>${s.d} · ${s.t}</dd><dt>איפה</dt><dd>${s.p}</dd></dl>
+  ${sv.prep?`<div class="note">${sv.prep} נשלח תזכורת ערב לפני.</div>`:''}
+  <div class="btns"><button class="pbtn" data-confirm="1">קביעת התור</button><button class="pbtn sec" data-close="1">חזרה לבחירת שעה</button></div>`;}
+ else if(s.k==='tel'){
+  h=`<h3>עירוי ברזל נקבע רק בטלפון</h3><p>אי אפשר לקבוע עירוי באפליקציה, כי הנציג מתאם אותו עם מרפאת האחיות. ההפניה שלך כבר במערכת, אז הנציג יראה אותה.</p>
+  <div class="btns"><button class="pbtn tel" data-call="1">${ico.phone} חיוג למוקד ‎*3555</button><button class="pbtn sec" data-close="1">לא עכשיו</button></div>`;}
+ else if(s.k==='cancel'){const a=P.appts.find(x=>x.id===s.id);
+  h=`<h3>לבטל את התור?</h3><dl><dt>תור</dt><dd>${a.svc}</dd><dt>מתי</dt><dd>${a.when}</dd></dl><p style="color:var(--m);font-size:14.5px">התור יתפנה למטופל אחר. אפשר לקבוע תור חדש אחר כך.</p>
+  <div class="btns"><button class="pbtn dang" data-docancel="${a.id}">כן, לבטל את התור</button><button class="pbtn sec" data-close="1">לא, להשאיר</button></div>`;}
+ else if(s.k==='ask'){
+  h=`<h3>שאלה קצרה לד״ר לוי</h3><p style="color:var(--m);font-size:14.5px;margin:0">התשובה תגיע לשיחה עם המרפאה, ואפשר יהיה להמשיך משם.</p>
+  <label for="askI">על איזו הוראה?</label><select id="askI">${P.ins.map(i=>`<option>${i.b}</option>`).join('')}</select>
+  <label for="askT">מה לא ברור?</label><textarea id="askT" rows="3" placeholder="למשל: אפשר לקחת את הכדור עם מיץ?"></textarea><div id="askE" class="err" style="color:var(--red);font-size:13px"></div>
+  <div class="btns"><button class="pbtn" data-send="1">שליחה</button><button class="pbtn sec" data-close="1">ביטול</button></div>`;}
+ return `<div class="scrim" data-close="1"><div class="sheet" role="dialog" aria-modal="true"><div class="grab"></div>${h}</div></div>`;
+}
+function pRender(){
+ const el=$('#ps');
+ let title='מרפאת גבעתיים',sub='הודעות מהמרפאה על התורים שלך',back=false,av='מ',body='',comp='';
+ if(P.scr==='book'){const s=SVC.find(x=>x.id===P.svc);title='בחירת תור';sub=s.name;back=true;body=pBook();}
+ else if(P.scr==='instr'){title='הוראות להמשך';sub='מהביקור ב־14.12';back=true;body=pInstr();}
+ else if(P.tab==='chat'){body=pChat();comp=`<div class="compose"><span style="flex:1">בשיחה הזו עונים בכפתורים</span><button data-sheet="ask">שאלה לרופאה</button></div>`;}
+ else if(P.tab==='appts'){title='התורים שלי';sub='יעל ברק';av='י';body=pAppts();}
+ else {title='תור חדש';sub='בחרי שירות';av='+';body=pNew();}
+ el.innerHTML=`<div class="status"><span>${P.day?'16:5'+Math.min(P.day+1,9):'12:40'}</span><span>●●● 5G ▮</span></div>
+  <div class="hdr">${back?`<button class="back" data-back="1" aria-label="חזרה">→</button>`:''}<div class="av">${av}</div><div><b>${title}</b><small>${sub}</small></div></div>
+  <div class="main" id="pmain">${body}</div>${back?'':comp}
+  ${back?'':`<nav class="tabs">${[['chat','שיחה',ico.chat],['appts','התורים שלי',ico.cal],['new','תור חדש',ico.plus]].map(([k,l,i])=>`<button class="${P.tab===k?'on':''}" data-tab="${k}">${i}${l}${k==='chat'&&P.unread&&P.tab!=='chat'?`<span class="dot">${P.unread}</span>`:''}</button>`).join('')}</nav>`}
+  ${pSheet()}
+  ${P.call?`<div class="callscr" role="dialog" aria-modal="true"><p>מחייגת...</p><div class="num">*3555</div><p>מוקד הקופה · עירוי ברזל</p><p style="font-size:13px;opacity:.7">באב־טיפוס השיחה מדומה. נניח שהנציג קבע לך תור.</p><button class="pbtn" style="background:#fff;color:#16324f" data-endcall="1">סיום השיחה: התור נקבע ל־24.12, 09:00</button><button class="pbtn" style="background:#b42318;margin-top:8px" data-endcall="0">ניתוק בלי לקבוע</button></div>`:''}
+  ${P.toast?`<div class="toast" role="status"><span>${P.toast}</span></div>`:''}`;
+ if(P.tab==='chat'&&!P.scr){const m=$('#pmain');m.scrollTop=m.scrollHeight;}
+ P.msgs.forEach(m=>m.n=false);
+}
+let tt;function ptoast(x){P.toast=x;clearTimeout(tt);tt=setTimeout(()=>{P.toast=null;pRender()},2600);}
+const now=()=>P.day?'16:5'+Math.min(P.day+1,9):'12:4'+Math.min(5,P.msgs.length-3+1);
+function push(m){m.n=true;P.msgs.push(m);if(P.tab!=='chat'||P.scr)P.unread++;}
+function book(svc,label,where){
+ P.booked[svc]=label;
+ const s=SVC.find(x=>x.id===svc);
+ P.appts.push({id:svc,svc:s.name,when:label,where,st:svc==='iron'?'tel':'ok',prep:s.prep});
+ const i=P.ins.find(x=>x.act===svc);
+}
+$('#ps').addEventListener('click',e=>{
+ const b=e.target.closest('button,[data-close],label');if(!b)return;
+ const d=b.dataset;
+ if(d.close&&e.target!==b&&!e.target.closest('button'))return;
+ if(d.close){P.sheet=null;}
+ else if(d.tab){P.tab=d.tab;P.scr=null;if(d.tab==='chat')P.unread=0;}
+ else if(d.back){P.scr=null;}
+ else if(d.go==='instr'){P.scr='instr';}
+ else if(d.book){P.svc=d.book;P.filter='all';P.scr='book';P.moving=null;}
+ else if(d.svc){const s=SVC.find(x=>x.id===d.svc);if(s.route==='tel')P.sheet={k:'tel'};else{P.svc=s.id;P.filter='all';P.scr='book';}}
+ else if(d.flt){P.filter=d.flt;}
+ else if(d.slot){const [i,t]=d.slot.split('|');const day=SLOTS[P.svc][i];P.sheet={k:'slot',svc:P.svc,d:day.d,t,p:day.p};}
+ else if(d.confirm){const s=P.sheet;const label=`${s.d} · ${s.t}`;
+  if(P.moving){const a=P.appts.find(x=>x.id===P.moving);a.when=label;a.where=s.p;P.booked[a.id]=label;P.moving=null;}
+  else book(s.svc,label,s.p);
+  P.sheet=null;P.scr=null;P.tab='chat';P.unread=0;
+  push({t:'out',x:`קבעתי ${SVC.find(x=>x.id===s.svc).name}: ${label}`,tm:now()});
+  push({t:'in',k:'txt',x:`התור נקבע ✓ ${s.svc==='blood'?'נשלח לך תזכורת בערב שלפני, עם הוראות הצום.':'נשלח לך תזכורת יום לפני.'}`,tm:now()});
+ }
+ else if(d.call){P.sheet=null;P.call=true;}
+ else if(d.endcall!==undefined){P.call=false;
+  if(d.endcall==='1'){book('iron','יום ה׳ 24.12 · 09:00','מרפאת אחיות, גבעתיים');P.scr=null;P.tab='chat';P.unread=0;
+   push({t:'in',k:'txt',x:'התור לעירוי ברזל נקבע במוקד: יום ה׳ 24.12, 09:00, מרפאת האחיות ✓<br>הוא מופיע גם ב״התורים שלי״. נשלח תזכורת יום לפני.',tm:now()});}
+ }
+ else if(d.move){const a=P.appts.find(x=>x.id===d.move);
+  if(a.id==='iron'||a.id==='ortho'){P.sheet={k:'tel'};if(a.id==='ortho'){ptoast('תור אצל רופא מומחה מזיזים במוקד ‎*3555');P.sheet=null;}}
+  else{P.svc=a.id;P.moving=a.id;P.filter='all';P.scr='book';}}
+ else if(d.cancel){P.sheet={k:'cancel',id:d.cancel};}
+ else if(d.docancel){const a=P.appts.find(x=>x.id===d.docancel);a.st='x';delete P.booked[a.id];P.sheet=null;
+  if(a.id==='ortho'&&P.day){P.cancel=true;P.msgs.forEach(m=>{if(m.t==='qr')m.used=true});push({t:'out',x:'לבטל את התור',tm:now()});push({t:'in',k:'txt',x:'התור אצל ד״ר כהן בוטל. עדכנו את המרפאה, ותודה שהודעת.',tm:now()});}
+  else ptoast('התור בוטל');}
+ else if(d.sheet==='ask'){P.sheet={k:'ask'};}
+ else if(d.send){const t=$('#askT').value.trim(),it=$('#askI').value;
+  if(!t){$('#askE').textContent='כתבי מה לא ברור, במשפט אחד מספיק.';$('#askT').focus();return;}
+  P.sheet=null;P.scr=null;P.tab='chat';P.unread=0;
+  push({t:'out',x:`לגבי "${it}": ${t}`,tm:now()});
+  push({t:'in',k:'txt',x:'השאלה הגיעה לד״ר לוי. התשובה תגיע לכאן, לשיחה הזו, עד מחר בצהריים.',tm:now()});
+  setTimeout(()=>{push({t:'in',k:'txt',who:'ד״ר מיכל לוי',x:'ראיתי את השאלה, תודה. כן, אפשר. אם משהו עדיין לא ברור, אפשר לענות לי כאן.',tm:now()});pRender();},4000);
+ }
+ else if(d.qr!==undefined){const m=P.msgs[+d.m];const o=m.opts[+d.qr];if(o.c==='can'){P.sheet={k:'cancel',id:'ortho'};pRender();return;}
+  m.used=true;push({t:'out',x:o.x,tm:now()});push({t:'in',k:'txt',x:o.r,tm:now()});}
+ else if(b.tagName==='LABEL'){return;}
+ else return;
+ pRender();
+});
+$('#ps').addEventListener('change',e=>{const id=e.target.dataset.ins;if(!id)return;const i=P.ins.find(x=>x.id===id);i.done=e.target.checked;pRender();});
+$('#ps').addEventListener('input',e=>{if(e.target.id==='svcq'){P.q=e.target.value;pRender();const s=$('#svcq');s.focus();s.setSelectionRange(s.value.length,s.value.length);}});
+$('#fac').addEventListener('click',e=>{
+ const b=e.target.closest('button');if(!b)return;
+ if(b.id==='facT'){$('#fac').classList.toggle('open');return;}
+ const f=b.dataset.f;
+ if(f==='reset'){P=P0();}
+ else if(f==='day'&&!P.day){P.day=1;P.scr=null;P.tab='chat';P.unread=0;push({t:'sep',x:'היום · יום ה׳ 17.12'});push({t:'in',k:'txt',x:'תזכורת: תור אצל ד״ר אורי כהן, אורתופדיה, היום ב־17:30. מרכז רפואי גבעתיים, קומה 2. נעדכן אותך כאן אם יש עיכוב.',tm:'08:00'});}
+ else if(f==='delay'){if(!P.day)P.day=1;if(P.dl)return;P.day=2;P.dl=20;P.pos={n:'רביעית',est:'17:50'};
+  push({t:'in',k:'txt',w:true,x:'הרופא מתעכב בכ־20 דקות.<br>את <b>רביעית בתור</b>. כניסה משוערת: <b>17:50</b>.<br>מתי תגיעי?',tm:'16:53'});
+  push({t:'qr',opts:[{x:'אגיע בזמן',r:'מעולה, נתראה. נעדכן אם משהו משתנה.'},{x:'אגיע ב־17:45',r:'עדכנו את המזכירה ✓ נשלח הודעה כשתהיי שנייה בתור.'},{x:'לבטל את התור',c:'can'}]});}
+ else if(f==='move'&&P.dl){P.day=4;P.pos={n:'שנייה',est:'17:52'};push({t:'in',k:'txt',x:'את <b>שנייה בתור</b>. כניסה משוערת: 17:52. כדאי כבר להיות במרפאה.',tm:'17:41'});}
+ else if(f==='turn'&&P.dl){P.day=8;P.turn=true;P.pos={n:'',est:'עכשיו'};push({t:'in',k:'txt',x:'תורך הגיע: <b>חדר 3</b>, ד״ר אורי כהן.',tm:'17:53'});}
+ else return;
+ pRender();
+});
+
+/* ======================= SECRETARY ======================= */
+const S0=()=>({delay:0,docIn:false,sentN:0,drawer:null,toast:null,q:'',undo:null,errs:{},
+ rows:[
+  {t:'18:10',n:'תמר כהן',a:'בת 6',r:'שיעול כבר 3 ימים',st:'a'},
+  {t:'18:15',uw:1},
+  {t:'18:20',n:'נועה לוינסון',a:'בת 2',r:'חום מאתמול',st:'w'},
+  {t:'18:30',n:'איתי מזרחי',a:'בן 7',r:'אישור לחוג שחייה',st:'w'},
+  {t:'18:40',n:'עומר גבאי',a:'בן 11',r:'ביקורת אסתמה',st:'w'},
+  {t:'18:45',uw:1},
+  {t:'18:50',n:'מאיה רוזן',a:'בת 9',r:'כאב אוזן',st:'w'},
+  {t:'19:00',n:'אריאל שושן',a:'בן 5',r:'פריחה בידיים',st:'w'},
+  {t:'19:10',n:'הדר ביטון',a:'בת 14',r:'טופס לבית הספר',st:'w',note:'אפשר לטפל במייל בלי ביקור?'},
+  {t:'19:15',uw:1},
+  {t:'19:20'},
+  {t:'19:30',n:'יהלי אוחיון',a:'בן 3',r:'חום ושלשול',st:'w'},
+  {t:'19:40',n:'שני וקנין',a:'בת 8',r:'כאב בטן',st:'w'},
+  {t:'19:45',uw:1},
+  {t:'19:50',n:'רועי דהן',a:'בן 12',r:'ביקורת אחרי אנטיביוטיקה',st:'w'},
+  {t:'20:00'},
+  {t:'20:10',n:'ליה חדד',a:'בת 1',r:'בדיקת התפתחות',st:'w'},
+  {t:'20:15',uw:1},
+  {t:'20:20',n:'גיא נחום',a:'בן 6',r:'דלקת עיניים',st:'w'},
+  {t:'20:30',n:'אלמה קורן',a:'בת 4',r:'ביקורת אוזניים',st:'w'},
+  {t:'20:40'},
+  {t:'20:45',uw:1},
+  {t:'20:50',n:'נדב פרץ',a:'בן 10',r:'כאב גרון',st:'w'}
+ ],
+ feed:[
+  {id:'mail',k:'urg',tm:'16:31',src:'מייל המרפאה',h:'אמא של יואב שטרן (בן 4)',x:'״יואב נפל על המרפק לפני שעתיים, יש נפיחות. המוקד סגור, מה עושים?״ מצורפת תמונה.',btn:'טיפול בפנייה',open:true},
+  {id:'jump',k:'sys',tm:'15:02',src:'התראת מערכת',h:'תור שהוקפץ ליום אחר',x:'אבא של עידו רבינוביץ ביקש היום 19:00. השעה הייתה תפוסה, והתור נקבע למחר 19:00. ההורה קיבל הודעה מודגשת על התאריך.',btn:'סימון שטופל',open:true},
+  {id:'call',k:'',tm:'16:20',src:'טלפון',h:'אמא של ליה חדד',x:'שאלה אם הרופא מתחיל היום ב־18:10. נענתה: כן, לפי פס המשמרת.',open:false}
+ ]});
+let S=S0();
+const tm=t=>{const[h,m]=t.split(':').map(Number);return h*60+m};
+const ft=x=>`${String(Math.floor(x/60)).padStart(2,'0')}:${String(x%60).padStart(2,'0')}`;
+const PILL={w:['w','טרם הגיע'],a:['a','הגיע'],r:['r','בחדר'],f:['f','הסתיים'],l:['l','יאחר'],u:['u','דחוף · הגיע'],uw:['n','חלון דחוף']};
+function sRow(r,i){
+ if(r.uw&&!r.n) return `<tr class="uw"><td class="t">${r.t}</td><td></td><td colspan="2">חלון דחוף · 5 דק׳ · <b style="color:var(--a)">פנוי</b></td><td></td><td></td></tr>`;
+ if(!r.n) return `<tr><td class="t">${r.t}</td><td></td><td colspan="2"><button class="free" data-new="${i}">+ שעה פנויה · קביעת תור</button></td><td></td><td></td></tr>`;
+ const est=r.st==='f'||r.st==='r'?'':ft(tm(r.t)+S.delay);
+ const p=PILL[r.st];
+ let act='';
+ if(r.st==='w'||r.st==='l'||r.st==='uw2') act=`<button data-st="${i}|a">סימון הגעה</button>`;
+ else if(r.st==='a'||r.st==='u') act=`<button data-st="${i}|r">כניסה לחדר</button>`;
+ else if(r.st==='r') act=`<button data-st="${i}|f">סיום</button>`;
+ const hit=S.q&&r.n.includes(S.q);
+ return `<tr class="${r.st==='r'?'cur':''} ${r.st==='f'?'done':''} ${r.urg?'urg':''}" ${S.q&&!hit?'style="opacity:.35"':''}><td class="t">${r.t}</td><td class="est ${S.delay&&est?'late':''}">${est}</td>
+  <td class="nm"><b>${r.n}</b> <small>· ${r.a} · ${r.r}</small></td><td><span class="pill ${p[0]}">${p[1]}</span></td>
+  <td class="nt ${r.app?'app':''} ${r.urg?'u':''}">${r.note||''}</td><td class="act">${act}</td></tr>`;
+}
+function sDrawer(){
+ const d=S.drawer;if(!d)return '';
+ const e=S.errs;
+ if(d.k==='urg'){
+  const free=S.rows.filter(r=>r.uw&&!r.n).map(r=>r.t);
+  const opts={start:[['18:10','18:10 · ראשון במשמרת, לפני תמר כהן']],win:free.map(t=>[t,t+' · חלון דחוף']),reg:S.rows.filter(r=>!r.uw&&!r.n).map(r=>[r.t,r.t+' · שעה פנויה'])};
+  const so=d.as&&opts[d.as]?opts[d.as]:[];
+  return `<div class="dscrim" data-dclose="1"></div><aside class="drawer" role="dialog" aria-modal="true" aria-labelledby="dh"><header><h2 id="dh">פנייה דחופה</h2><button class="x" data-dclose="1" aria-label="סגירה">✕</button></header>
+  <form id="uform" novalidate>
+   ${d.mail?`<div class="mail"><b>מייל המרפאה · 16:31</b><br>״יואב נפל על המרפק לפני שעתיים, יש נפיחות. המוקד סגור, מה עושים?״<div class="photo"><svg width="96" height="64" viewBox="0 0 96 64" aria-label="תמונה מההורה: מרפק נפוח"><rect width="96" height="64" rx="6" fill="#e9d8c8"/><path d="M8 40 Q30 30 48 34 Q66 22 90 20 L90 34 Q70 36 52 46 Q30 50 8 52Z" fill="#d8b39a"/><ellipse cx="50" cy="38" rx="11" ry="8" fill="#c98f7a" opacity=".8"/></svg><span>תמונה מההורה<br><small style="color:var(--m)">נשמרת בתיק עם הפנייה</small></span></div></div>`:''}
+   <div class="f"><span class="l" style="font-weight:700;font-size:13.5px">מקור הפנייה</span><div class="seg">${['מייל','טלפון','דלפק'].map(x=>`<label><input type="radio" name="src" value="${x}" ${d.src===x?'checked':''}>${x}</label>`).join('')}</div></div>
+   <div class="f two"><div><label class="l" for="un">שם הילד/ה</label><input type="text" id="un" value="${esc(d.n||'')}" class="${e.n?'inv':''}">${e.n?`<div class="err">${e.n}</div>`:''}</div>
+    <div><label class="l" for="ua">גיל</label><input type="text" id="ua" value="${esc(d.a||'')}"></div>
+    <div><label class="l" for="ug">מין</label><select id="ug"><option ${d.g==='בן'?'selected':''}>בן</option><option ${d.g==='בת'?'selected':''}>בת</option></select></div></div>
+   <div class="f"><label class="l" for="ux">מה קרה</label><textarea id="ux" rows="2">${esc(d.x||'')}</textarea></div>
+   <div class="f"><span class="l" style="font-weight:700;font-size:13.5px">הערכת דחיפות שלי</span><div class="seg as">${[['er','להפנות למיון'],['start','בתחילת המשמרת'],['win','היום בחלון דחוף'],['reg','תור רגיל']].map(([v,l])=>`<label><input type="radio" name="as" value="${v}" ${d.as===v?'checked':''}>${l}</label>`).join('')}</div>${e.as?`<div class="err">${e.as}</div>`:''}</div>
+   ${d.as==='er'?`<div class="preview">ייפתח תיעוד בתיק וההורה תקבל הודעה: ״לפי התיאור כדאי לגשת למיון. אם תחליטו להגיע, עדכנו אותנו.״</div>`:d.as?`<div class="f"><label class="l" for="uslot">שיבוץ</label><select id="uslot" class="${e.slot?'inv':''}">${so.length?so.map(([v,l])=>`<option value="${v}" ${d.slot===v?'selected':''}>${l}</option>`).join(''):'<option value="">אין שעה פנויה מהסוג הזה</option>'}</select></div>
+   <div class="f"><label style="display:flex;gap:8px;align-items:center"><input type="checkbox" id="udoc" ${d.doc!==false?'checked':''} style="width:18px;height:18px;accent-color:var(--a)"> להציג לרופא כשהוא פותח את התיק</label></div>
+   <div class="preview"><b>הודעה להורה:</b> ״${esc(d.n||'הילד/ה')} ${d.g==='בת'?'תיכנס':'ייכנס'} לד״ר אבירם ב־${so.find(o=>o[0]===d.slot)?d.slot:(so[0]||[''])[0]}. נא להגיע 10 דקות לפני.״</div>`:''}
+  </form>
+  <footer><button class="sbtn pri" data-usave="1">שמירה בתיק ושיבוץ</button><button class="sbtn" data-dclose="1">ביטול</button><small>יתועד: שירה · 16:38</small></footer></aside>`;
+ }
+ if(d.k==='new'){
+  const r=S.rows[d.i];
+  return `<div class="dscrim" data-dclose="1"></div><aside class="drawer" role="dialog" aria-modal="true" aria-labelledby="dh"><header><h2 id="dh">קביעת תור · ${r.t}</h2><button class="x" data-dclose="1" aria-label="סגירה">✕</button></header>
+  <form id="nform" novalidate>
+   <div class="f two"><div><label class="l" for="nn">שם הילד/ה</label><input type="text" id="nn" value="${esc(d.n||'')}" class="${e.n?'inv':''}">${e.n?`<div class="err">${e.n}</div>`:''}</div><div><label class="l" for="na">גיל</label><input type="text" id="na" value="${esc(d.a||'')}"></div>
+   <div><label class="l" for="ng">מין</label><select id="ng"><option>בן</option><option>בת</option></select></div></div>
+   <div class="f"><label class="l" for="nr">סיבת הפנייה</label><input type="text" id="nr" value="${esc(d.r||'')}"></div>
+   <div class="f"><label class="l" for="np">טלפון הורה</label><input type="tel" id="np" dir="ltr" style="text-align:right" value="${esc(d.p||'')}" class="${e.p?'inv':''}">${e.p?`<div class="err">${e.p}</div>`:''}</div>
+   <div class="preview">ההורה יקבל מסרון עם התאריך מודגש: <b>היום, יום ב׳ 21.12, ${r.t}</b>, ד״ר אבירם.</div>
+  </form>
+  <footer><button class="sbtn pri" data-nsave="1">קביעת התור ושליחת מסרון</button><button class="sbtn" data-dclose="1">ביטול</button></footer></aside>`;
+ }
+}
+function sRender(){
+ const waiting=S.rows.filter(r=>r.n&&(r.st==='w'||r.st==='a'||r.st==='l'||r.st==='u')).length;
+ const arrived=S.rows.filter(r=>r.n&&(r.st==='a'||r.st==='u')).length;
+ $('#ss').innerHTML=`<div class="bar"><span class="logo">זימון תורים</span><span class="crumbs">מרפאת ילדים תל מונד · יום ב׳ 21.12 · 16:38</span><span class="sp"></span>
+  <input id="sq" placeholder="חיפוש מטופל ביומן" value="${esc(S.q)}" aria-label="חיפוש מטופל"><span class="user"><i>ש</i>שירה · מזכירה</span></div>
+  <div class="shift">
+   <div class="doc ${S.docIn?'in':''}"><span class="st"></span><div><b>ד״ר יואב אבירם</b><small>משמרת 18:10–21:00 · ${S.docIn?'במרפאה':'עוד לא הגיע'}</small></div>${S.docIn?'':`<button class="sbtn" data-docin="1">הרופא הגיע</button>`}</div>
+   <div class="delay" role="group" aria-label="עדכון עיכוב"><span class="lab">עיכוב:</span>${[0,10,15,30].map(v=>`<button class="${S.delay===v?'on'+(v?'':' z'):''}" data-delay="${v}" aria-pressed="${S.delay===v}">${v?'+'+v:'בזמן'}</button>`).join('')}</div>
+   <span class="sent">${S.sentN?`✓ ${S.sentN} הורים קיבלו עדכון`:''}</span>
+   <span style="flex:1"></span>
+   <div class="kpis"><span><b>${arrived}</b>במרפאה</span><span><b>${waiting}</b>עוד צריכים להיכנס</span></div>
+   <button class="sbtn red" data-urgent="1">+ פנייה דחופה</button>
+  </div>
+  <div class="work">
+   <section class="panel"><header><h2>יומן המשמרת</h2><div class="legend"><span><span class="pill a">הגיע</span></span><span><span class="pill r">בחדר</span></span><span><span class="pill l">יאחר</span></span><span><span class="pill u">דחוף</span></span><span>שעה בכתום = משוער אחרי עיכוב</span></div></header>
+    <div class="tbl"><table class="day"><thead><tr><th style="width:62px">שעה</th><th style="width:70px">משוער</th><th>מטופל</th><th style="width:110px">מצב</th><th>הערה</th><th style="width:120px"></th></tr></thead><tbody>${S.rows.map(sRow).join('')}</tbody></table></div></section>
+   <section class="panel"><header><h2>פניות ועדכונים</h2><span class="tag-b">${S.feed.filter(f=>f.open).length} פתוחות</span></header>
+    <div class="feed">${S.feed.map(f=>`<div class="fi ${f.k} ${f.n?'new':''}" style="${f.open?'':'opacity:.6'}"><div class="h"><span>${f.src}</span><span>${f.tm}</span></div><b>${f.h}</b><p>${f.x}</p>${f.open&&f.btn?`<button class="sbtn ${f.k==='urg'?'red':''}" data-feed="${f.id}">${f.btn}</button>`:f.open?'':'<span class="tag-b">✓ טופל</span>'}</div>`).join('')}</div></section>
+  </div>
+  ${sDrawer()}
+  ${S.toast?`<div class="stoast" role="status"><span>${S.toast}</span>${S.undo?'<button data-undo="1">ביטול הפעולה</button>':''}</div>`:''}`;
+ S.feed.forEach(f=>f.n=false);
+ fit();
+}
+let st2;function stoast(x,undo){S.toast=x;S.undo=undo||null;clearTimeout(st2);st2=setTimeout(()=>{S.toast=null;S.undo=null;sRender()},5000);}
+function readU(){const d=S.drawer;const g=id=>{const el=$(id);return el?el.value:undefined};
+ const src=document.querySelector('input[name=src]:checked');const as=document.querySelector('input[name=as]:checked');
+ Object.assign(d,{n:g('#un')??d.n,a:g('#ua')??d.a,g:g('#ug')??d.g,x:g('#ux')??d.x,src:src?src.value:d.src,as:as?as.value:d.as,slot:g('#uslot')??d.slot});
+ const c=$('#udoc');if(c)d.doc=c.checked;}
+$('#ss').addEventListener('click',e=>{
+ const b=e.target.closest('button,[data-dclose]');if(!b)return;const d=b.dataset;
+ if(d.dclose){S.drawer=null;S.errs={};}
+ else if(d.docin){S.docIn=true;stoast('סומן שהרופא במרפאה. ההורים רואים: "הרופא במרפאה"');}
+ else if(d.delay!==undefined){const prev=S.delay,v=+d.delay;if(v===prev)return;S.delay=v;
+  const n=S.rows.filter(r=>r.n&&r.st!=='f'&&r.st!=='r').length;S.sentN=n;
+  stoast(v?`עיכוב של ${v} דק׳ נשלח ל־${n} הורים, עם המקום בתור והשעה המשוערת`:`עודכן "בזמן" ונשלח ל־${n} הורים`,()=>{S.delay=prev;S.sentN=prev?n:0;});
+  if(v&&!S.replied){S.replied=true;setTimeout(()=>{const r=S.rows.find(x=>x.n==='איתי מזרחי');if(r.st==='w'){r.st='l';r.app=true;r.note='ענה באפליקציה: ״אגיע ב־18:50״';}
+   S.feed.unshift({id:'itai',k:'app',tm:'16:41',src:'תשובה מהאפליקציה',h:'אבא של איתי מזרחי (18:30)',x:'״אגיע ב־18:50״. לפי הכלל שלכן, ייכנס אחרי שני תורים.',open:false,n:true});sRender();},3500);}
+ }
+ else if(d.undo){S.undo&&S.undo();S.toast='הפעולה בוטלה';S.undo=null;}
+ else if(d.st){const[i,s]=d.st.split('|');const r=S.rows[+i];r.st=(s==='a'&&r.urg)?'u':s;}
+ else if(d.urgent){S.drawer={k:'urg',src:'טלפון',g:'בן'};}
+ else if(d.feed==='mail'){S.drawer={k:'urg',mail:true,src:'מייל',n:'יואב שטרן',a:'4',g:'בן',x:'נפל על המרפק לפני כשעתיים, נפיחות (ראו תמונה)'};}
+ else if(d.feed==='jump'){S.feed.find(f=>f.id==='jump').open=false;stoast('סומן שטופל');}
+ else if(d.new!==undefined){S.drawer={k:'new',i:+d.new};}
+ else if(d.usave){readU();const u=S.drawer;S.errs={};
+  if(!u.n||!u.n.trim())S.errs.n='חסר שם הילד/ה';
+  if(!u.as)S.errs.as='בחרי הערכת דחיפות, כדי שיהיה ברור לרופא מה הוחלט';
+  if(Object.keys(S.errs).length){sRender();return;}
+  const age=(u.g==='בת'?'בת ':'בן ')+(u.a||'?');
+  const note=`${u.x||'פנייה דחופה'} · תועד 16:38 ע״י שירה${u.doc!==false?' · מוצג לרופא':''}`;
+  if(u.as==='er'){stoast(`נשמר בתיק של ${u.n}: הופנה למיון. ההורה קיבלה הודעה`);}
+  else{const slot=u.slot||(u.as==='start'?'18:10':'');
+   if(u.as==='start'){S.rows.unshift({t:'18:10',first:1,n:u.n,a:age,r:u.x||'פנייה דחופה',st:'w',urg:true,note:'דחוף · '+note});}
+   else{const r=S.rows.find(x=>x.t===slot&&!x.n);if(r){Object.assign(r,{n:u.n,a:age,r:u.x||'פנייה דחופה',st:'w',urg:true,note:'דחוף · '+note});}}
+   stoast(`${u.n} שובץ ב־${u.as==='start'?'תחילת המשמרת':slot}. נשמר בתיק, וההורה קיבלה הודעה`);}
+  if(u.mail){S.feed.find(f=>f.id==='mail').open=false;}
+  S.drawer=null;}
+ else if(d.nsave){const n=$('#nn').value.trim(),p=$('#np').value.trim();S.errs={};const D=S.drawer;D.n=n;D.a=$('#na').value;D.r=$('#nr').value;D.p=p;
+  if(!n)S.errs.n='חסר שם הילד/ה';if(!/^0\d{1,2}-?\d{7}$/.test(p.replace(/\s/g,'')))S.errs.p='מספר טלפון לא תקין, למשל 050-1234567';
+  if(Object.keys(S.errs).length){sRender();return;}
+  Object.assign(S.rows[D.i],{n,a:$('#ng').value+' '+(D.a||'?'),r:D.r||'ביקור',st:'w',note:'נקבע בטלפון · מסרון נשלח'});S.drawer=null;stoast(`התור של ${n} נקבע ל־${S.rows[D.i].t}, ומסרון נשלח להורה`);}
+ else return;
+ sRender();
+});
+$('#ss').addEventListener('change',e=>{if(e.target.closest('#uform')){readU();const d=S.drawer;if(d.as)delete S.errs.as;if(d.n&&d.n.trim())delete S.errs.n;sRender();}});
+$('#ss').addEventListener('input',e=>{if(e.target.id==='sq'){S.q=e.target.value.trim();sRender();const s=$('#sq');s.focus();s.setSelectionRange(s.value.length,s.value.length);}});
+$('#sreset').addEventListener('click',()=>{S=S0();sRender();});
+function fit(){const w=$('#sfit').clientWidth;const k=Math.min(1,w/1440);const ss=$('#ss');ss.style.transform=`scale(${k})`;$('#sfit').style.height=(900*k)+'px';}
+const ro=new ResizeObserver(fit);ro.observe($('#sfit'));
+addEventListener('keydown',e=>{if(e.key==='Escape'){if(S.drawer){S.drawer=null;sRender();}if(P.sheet){P.sheet=null;pRender();}}});
+
+/* ======================= ROUTER ======================= */
+function route(){const h=location.hash.slice(1);const v=['patient','secretary'].includes(h)?h:'home';
+ for(const id of ['home','patient','secretary'])$('#'+id).classList.toggle('hide',id!==v);
+ if(v==='patient')pRender();if(v==='secretary')sRender();scrollTo(0,0);}
+addEventListener('hashchange',route);route();
+window.__P=()=>P;window.__S=()=>S;window.__pR=pRender;window.__sR=sRender;window.__setP=x=>{P=x};window.__setS=x=>{S=x};
+}
+</script>
+</body>
+</html>
