@@ -114,6 +114,11 @@ button{cursor:pointer}
 .slots small{display:block;font-size:11.5px;color:var(--m);font-weight:400;line-height:1.1}
 .note{background:var(--amb2);color:#5b3a00;border-radius:12px;padding:10px 12px;font-size:14.5px;margin-bottom:12px}
 .note.i{background:var(--p2);color:#173d86}
+.mvbar{background:var(--amb2);color:#5b3a00;border-radius:12px;padding:10px 12px;font-size:14.5px;margin-bottom:12px;border-inline-start:4px solid var(--amb)}
+.mvbar button{background:none;border:0;color:var(--p);font-weight:700;text-decoration:underline;padding:4px 0 0;font-size:14px;display:block}
+.inslink{display:flex;width:100%;align-items:center;gap:10px;text-align:start;background:var(--p2);border:0;border-radius:14px;padding:12px;margin-bottom:10px;color:#173d86;font-size:14.5px}
+.inslink b{display:block;font-size:16px}.inslink .ar{margin-inline-start:auto;font-size:20px}
+dl .old{text-decoration:line-through;color:var(--m)}
 .ins{display:flex;gap:10px;background:#fff;border:1px solid var(--l);border-radius:14px;padding:12px;margin-bottom:10px}
 .ins input{width:22px;height:22px;flex:none;margin-top:3px;accent-color:var(--ok)}
 .ins.done b{text-decoration:line-through;color:var(--m)}
@@ -194,6 +199,11 @@ table.day{width:100%;border-collapse:separate;border-spacing:0 5px;padding:0 10p
 .day tr.s-r td{--sc:var(--blu);--rb:#dde7fb;--bc:#a9c0f0}
 .day tr.s-l td{--sc:var(--pur);--rb:#ebe0fa;--bc:#cdb5ef}
 .day tr.s-f td{--sc:#c3cad2;--rb:#eceef1;color:#7d8791}
+.day tr.s-x td{--sc:#e3a29b;--rb:#f3eeee;color:#8a7f7f}.day tr.s-x .nm b{text-decoration:line-through}
+.pill.x{background:#fbe3e0;color:var(--red)}
+.day tr.hit td{--rb:#fff4b8;--bc:#e0b400}
+.nores{color:var(--red);font-size:13px;font-weight:700}
+.day .act button.uwb{border-color:#e58a80;color:var(--red);background:#fff;min-height:24px;padding:1px 10px;font-weight:700}.day .act button.uwb:hover{background:#fde8e6;color:var(--red);border-color:var(--red)}
 .day tr.urg td{--sc:var(--red);--bc:var(--red);--rb:#fde1de;border-top-width:2px;border-bottom-width:2px}
 .day tr.urg td:last-child{border-inline-end-width:2px}
 .day tr.uw td{--rb:#fff4f3;--bc:#e58a80;color:var(--red)!important;border-style:dashed;border-inline-width:0;height:30px;color:var(--m);font-size:13px}
@@ -207,6 +217,11 @@ table.day{width:100%;border-collapse:separate;border-spacing:0 5px;padding:0 10p
 .pill.w{background:#eef1f4;color:var(--m)}.pill.a{background:var(--ok);color:#fff}.pill.r{background:var(--blu);color:#fff}.pill.l{background:var(--pur);color:#fff}.pill.u{background:var(--red);color:#fff}.pill.f{background:#eef1f4;color:#8a949e}.pill.n{background:var(--a2);color:var(--a)}
 .day .act button{border:1px solid var(--l);background:#fff;border-radius:7px;padding:3px 10px;min-height:30px;font-size:13px}
 .day .act button:hover{border-color:var(--a);color:var(--a)}
+.day .act{white-space:nowrap}.day .act button+button{margin-inline-start:6px}
+.day .act button.chg{border-color:transparent;background:none;color:var(--m);text-decoration:underline;text-underline-offset:3px}
+.day .act button.chg:hover{color:var(--a)}
+.who{background:var(--bg);border-radius:10px;padding:9px 12px;margin-bottom:12px;font-size:13.5px}
+.seg.ed label:has(input[value=cancel]:checked){border-color:var(--red);background:var(--red2);color:var(--red)}
 .day .nt{font-size:13px;color:var(--m);max-width:260px}
 .day .nt.app{color:var(--pur)}
 .day .nt.u{color:var(--red)}
@@ -264,7 +279,7 @@ table.day{width:100%;border-collapse:separate;border-spacing:0 5px;padding:0 10p
  </div>
  <div class="howto">
   <div><h3>מה אפשר לנסות אצל המטופלת</h3><ol><li>לגלות איך קובעים עירוי ברזל ולקבוע אותו</li><li>לקבוע בדיקות דם בצום</li><li>למצוא את ההוראות מהביקור ולשאול שאלה</li><li>בפאנל המנחה: לעבור ליום התור, לקבל עיכוב ולענות</li></ol></div>
-  <div><h3>מה אפשר לנסות אצל המזכירה</h3><ol><li>לסמן שהרופא מתעכב ברבע שעה</li><li>לטפל במייל הדחוף ולשבץ את הילד</li><li>לראות מי ענה שיאחר ולסמן הגעה</li><li>לקבוע תור טלפוני בשעה פנויה</li></ol></div>
+  <div><h3>מה אפשר לנסות אצל המזכירה</h3><ol><li>לסמן שהרופא מתעכב ברבע שעה</li><li>לטפל במייל הדחוף ולשבץ את הילד</li><li>לראות מי ענה שיאחר ולסמן הגעה</li><li>לקבוע תור טלפוני בשעה פנויה</li><li>להזיז תור של מטופל לשעה אחרת, או לבטל תור</li></ol></div>
  </div>
  <p class="foot">אב־טיפוס לקורס UI/UX, קבוצה B1 (גל כהן, ליאו טסלר שר). זו לא מערכת אמיתית: כל השמות, השעות והמקומות בדויים.</p>
 </section>
@@ -316,6 +331,7 @@ const SLOTS={
  gp:[{d:'יום א׳ 3.1',p:'ד״ר מיכל לוי, גבעתיים',t:['08:40','12:10','16:30']},{d:'יום ב׳ 4.1',p:'ד״ר מיכל לוי, גבעתיים',t:['09:00','17:20']},{d:'יום ג׳ 5.1',p:'ד״ר מיכל לוי, גבעתיים',t:['10:30','11:50','18:10']}],
  flu:[{d:'יום ד׳ 16.12',p:'מרפאת אחיות, גבעתיים',t:['10:00','10:15','13:45']},{d:'יום א׳ 20.12',p:'מרפאת אחיות, גבעתיים',t:['08:15','11:30']}]
 };
+const MOVETO={iron:['יום א׳ 27.12 · 10:30','מרפאת אחיות, גבעתיים'],ortho:['יום א׳ 20.12 · 16:10','מרכז רפואי גבעתיים, קומה 2']};
 const P0=()=>({tab:'chat',scr:null,svc:null,filter:'all',sheet:null,call:false,toast:null,day:0,unread:0,
  msgs:[
   {t:'sep',x:'יום ב׳ 14.12'},
@@ -364,7 +380,8 @@ function pAppts(){
   ${a.st==='x'?'<span class="chip x">בוטל</span>':a.st==='tel'?'<span class="chip ok">נקבע במוקד</span>':P.day&&a.id==='ortho'&&P.dl?`<span class="chip dl">עיכוב ${P.dl} דק׳</span>`:'<span class="chip ok">מאושר</span>'}</div>
   ${a.prep?`<div class="note" style="margin:8px 0 0">${a.prep}</div>`:''}
   ${a.st==='x'?'':`<div class="acts"><button class="pbtn sec" data-move="${a.id}">הזזה</button><button class="pbtn dang" data-cancel="${a.id}">ביטול</button></div>`}</div>`).join('');
- return `<div class="pg"><h2>התורים שלי</h2>${L}<button class="pbtn sec" data-tab="new">+ קביעת תור חדש</button></div>`;
+ const nd=P.ins.filter(i=>i.done).length;
+ return `<div class="pg"><h2>התורים שלי</h2><button class="inslink" data-go="instr"><span><b>הוראות מהביקור אצל ד״ר לוי</b>14.12 · בוצעו ${nd} מתוך ${P.ins.length}</span><span class="ar">←</span></button>${L}<button class="pbtn sec" data-tab="new">+ קביעת תור חדש</button></div>`;
 }
 function pNew(){
  const q=(P.q||'').trim();
@@ -379,7 +396,9 @@ function pBook(){
  const s=SVC.find(x=>x.id===P.svc);const days=SLOTS[s.id];
  const places=[...new Set(days.map(d=>d.p.split(',')[0]))];
  const f=P.filter;
+ const mv=P.moving&&P.appts.find(x=>x.id===P.moving);
  return `<div class="pg"><h2>${s.name}</h2>
+  ${mv?`<div class="mvbar"><b>מזיזים את התור הקיים</b><br>עכשיו: ${mv.when} · ${mv.where}<br>בחרי שעה חדשה. התור הנוכחי נשאר עד שתאשרי.<button data-stopmove="1">ביטול ההזזה, להשאיר את התור</button></div>`:''}
   ${s.prep?`<div class="note"><b>הכנה:</b> ${s.prep}</div>`:''}
   ${places.length>1?`<div class="fchips"><button class="${f==='all'?'on':''}" data-flt="all">כל המקומות</button>${places.map(p=>`<button class="${f===p?'on':''}" data-flt="${p}">${p}</button>`).join('')}</div>`:''}
   ${days.filter(d=>f==='all'||d.p.startsWith(f)).map((d,i)=>`<div class="day"><b>${d.d}</b><span class="sub" style="font-size:13.5px;color:var(--m)">${d.p}</span><div class="slots" style="margin-top:6px">${d.t.map(t=>`<button data-slot="${days.indexOf(d)}|${t}">${t}</button>`).join('')}</div></div>`).join('')}
@@ -398,11 +417,14 @@ function pSheet(){
  const s=P.sheet;if(!s)return '';
  let h='';
  if(s.k==='slot'){const sv=SVC.find(x=>x.id===s.svc);
-  h=`<h3>לקבוע את התור?</h3><dl><dt>שירות</dt><dd>${sv.name}</dd><dt>מתי</dt><dd>${s.d} · ${s.t}</dd><dt>איפה</dt><dd>${s.p}</dd></dl>
+  const mv=P.moving&&P.appts.find(x=>x.id===P.moving);
+  h=`<h3>${mv?'להזיז את התור?':'לקבוע את התור?'}</h3><dl><dt>שירות</dt><dd>${sv.name}</dd>${mv?`<dt>במקום</dt><dd class="old">${mv.when}</dd>`:''}<dt>${mv?'למועד':'מתי'}</dt><dd>${s.d} · ${s.t}</dd><dt>איפה</dt><dd>${s.p}</dd></dl>
   ${sv.prep?`<div class="note">${sv.prep} נשלח תזכורת ערב לפני.</div>`:''}
-  <div class="btns"><button class="pbtn" data-confirm="1">קביעת התור</button><button class="pbtn sec" data-close="1">חזרה לבחירת שעה</button></div>`;}
+  <div class="btns"><button class="pbtn" data-confirm="1">${mv?'הזזת התור':'קביעת התור'}</button><button class="pbtn sec" data-close="1">חזרה לבחירת שעה</button></div>`;}
  else if(s.k==='tel'){
-  h=`<h3>עירוי ברזל נקבע רק בטלפון</h3><p>אי אפשר לקבוע עירוי באפליקציה, כי הנציג מתאם אותו עם מרפאת האחיות. ההפניה שלך כבר במערכת, אז הנציג יראה אותה.</p>
+  h=s.id?`<h3>${s.id==='iron'?'עירוי ברזל מזיזים רק בטלפון':'תור אצל רופא מומחה מזיזים בטלפון'}</h3><p>הנציג במוקד יראה את התור הקיים ויציע לך שעה אחרת. התור הנוכחי נשאר עד שתקבעי חדש.</p>
+  <div class="btns"><button class="pbtn tel" data-call="${s.id}">${ico.phone} חיוג למוקד ‎*3555</button><button class="pbtn sec" data-close="1">לא עכשיו</button></div>`
+  :`<h3>עירוי ברזל נקבע רק בטלפון</h3><p>אי אפשר לקבוע עירוי באפליקציה, כי הנציג מתאם אותו עם מרפאת האחיות. ההפניה שלך כבר במערכת, אז הנציג יראה אותה.</p>
   <div class="btns"><button class="pbtn tel" data-call="1">${ico.phone} חיוג למוקד ‎*3555</button><button class="pbtn sec" data-close="1">לא עכשיו</button></div>`;}
  else if(s.k==='cancel'){const a=P.appts.find(x=>x.id===s.id);
   h=`<h3>לבטל את התור?</h3><dl><dt>תור</dt><dd>${a.svc}</dd><dt>מתי</dt><dd>${a.when}</dd></dl><p style="color:var(--m);font-size:14.5px">התור יתפנה למטופל אחר. אפשר לקבוע תור חדש אחר כך.</p>
@@ -414,22 +436,24 @@ function pSheet(){
   <div class="btns"><button class="pbtn" data-send="1">שליחה</button><button class="pbtn sec" data-close="1">ביטול</button></div>`;}
  return `<div class="scrim" data-close="1"><div class="sheet" role="dialog" aria-modal="true"><div class="grab"></div>${h}</div></div>`;
 }
+let pLastK='';
 function pRender(){
  const el=$('#ps');
  let title='מרפאת גבעתיים',sub='הודעות מהמרפאה על התורים שלך',back=false,av='מ',body='',comp='';
- if(P.scr==='book'){const s=SVC.find(x=>x.id===P.svc);title='בחירת תור';sub=s.name;back=true;body=pBook();}
+ if(P.scr==='book'){const s=SVC.find(x=>x.id===P.svc);title=P.moving?'הזזת תור':'בחירת תור';sub=s.name;back=true;body=pBook();}
  else if(P.scr==='instr'){title='הוראות להמשך';sub='מהביקור ב־14.12';back=true;body=pInstr();}
  else if(P.tab==='chat'){body=pChat();comp=`<div class="compose"><span style="flex:1">בשיחה הזו עונים בכפתורים</span><button data-sheet="ask">שאלה לרופאה</button></div>`;}
  else if(P.tab==='appts'){title='התורים שלי';sub='יעל ברק';av='י';body=pAppts();}
  else {title='תור חדש';sub='בחרי שירות';av='+';body=pNew();}
+ const pm0=$('#pmain'),key=(P.scr||P.tab)+(P.svc||''),keep=pm0&&key===pLastK?pm0.scrollTop:0;pLastK=key;
  el.innerHTML=`<div class="status"><span>${P.day?'16:5'+Math.min(P.day+1,9):'12:40'}</span><span>●●● 5G ▮</span></div>
   <div class="hdr">${back?`<button class="back" data-back="1" aria-label="חזרה">→</button>`:''}<div class="av">${av}</div><div><b>${title}</b><small>${sub}</small></div></div>
   <div class="main" id="pmain">${body}</div>${back?'':comp}
   ${back?'':`<nav class="tabs">${[['chat','שיחה',ico.chat],['appts','התורים שלי',ico.cal],['new','תור חדש',ico.plus]].map(([k,l,i])=>`<button class="${P.tab===k?'on':''}" data-tab="${k}">${i}${l}${k==='chat'&&P.unread&&P.tab!=='chat'?`<span class="dot">${P.unread}</span>`:''}</button>`).join('')}</nav>`}
   ${pSheet()}
-  ${P.call?`<div class="callscr" role="dialog" aria-modal="true"><p>מחייגת...</p><div class="num">*3555</div><p>מוקד הקופה · עירוי ברזל</p><p style="font-size:13px;opacity:.7">באב־טיפוס השיחה מדומה. נניח שהנציג קבע לך תור.</p><button class="pbtn" style="background:#fff;color:#16324f" data-endcall="1">סיום השיחה: התור נקבע ל־24.12, 09:00</button><button class="pbtn" style="background:#b42318;margin-top:8px" data-endcall="0">ניתוק בלי לקבוע</button></div>`:''}
+  ${P.call?`<div class="callscr" role="dialog" aria-modal="true"><p>מחייגת...</p><div class="num">*3555</div><p>מוקד הקופה · ${P.call.id?'הזזת תור: '+P.appts.find(x=>x.id===P.call.id).svc:'עירוי ברזל'}</p><p style="font-size:13px;opacity:.7">באב־טיפוס השיחה מדומה. נניח שהנציג ${P.call.id?'הזיז':'קבע'} לך תור.</p><button class="pbtn" style="background:#fff;color:#16324f" data-endcall="1">${P.call.id?'סיום השיחה: התור הוזז ל־'+MOVETO[P.call.id][0]:'סיום השיחה: התור נקבע ל־24.12, 09:00'}</button><button class="pbtn" style="background:#b42318;margin-top:8px" data-endcall="0">ניתוק בלי לקבוע</button></div>`:''}
   ${P.toast?`<div class="toast" role="status"><span>${P.toast}</span></div>`:''}`;
- if(P.tab==='chat'&&!P.scr){const m=$('#pmain');m.scrollTop=m.scrollHeight;}
+ if(P.tab==='chat'&&!P.scr){const m=$('#pmain');m.scrollTop=m.scrollHeight;}else $('#pmain').scrollTop=keep;
  P.msgs.forEach(m=>m.n=false);
 }
 let tt;function ptoast(x){P.toast=x;clearTimeout(tt);tt=setTimeout(()=>{P.toast=null;pRender()},2600);}
@@ -446,27 +470,30 @@ $('#ps').addEventListener('click',e=>{
  const d=b.dataset;
  if(d.close&&e.target!==b&&!e.target.closest('button'))return;
  if(d.close){P.sheet=null;}
- else if(d.tab){P.tab=d.tab;P.scr=null;if(d.tab==='chat')P.unread=0;}
- else if(d.back){P.scr=null;}
+ else if(d.tab){P.tab=d.tab;P.scr=null;P.moving=null;if(d.tab==='chat')P.unread=0;}
+ else if(d.back){P.scr=null;P.moving=null;}
+ else if(d.stopmove){P.scr=null;P.moving=null;P.tab='appts';ptoast('ההזזה בוטלה. התור נשאר כמו שהיה');}
  else if(d.go==='instr'){P.scr='instr';}
  else if(d.book){P.svc=d.book;P.filter='all';P.scr='book';P.moving=null;}
- else if(d.svc){const s=SVC.find(x=>x.id===d.svc);if(s.route==='tel')P.sheet={k:'tel'};else{P.svc=s.id;P.filter='all';P.scr='book';}}
+ else if(d.svc){const s=SVC.find(x=>x.id===d.svc);if(s.route==='tel')P.sheet={k:'tel'};else{P.svc=s.id;P.filter='all';P.scr='book';P.moving=null;}}
  else if(d.flt){P.filter=d.flt;}
  else if(d.slot){const [i,t]=d.slot.split('|');const day=SLOTS[P.svc][i];P.sheet={k:'slot',svc:P.svc,d:day.d,t,p:day.p};}
- else if(d.confirm){const s=P.sheet;const label=`${s.d} · ${s.t}`;
-  if(P.moving){const a=P.appts.find(x=>x.id===P.moving);a.when=label;a.where=s.p;P.booked[a.id]=label;P.moving=null;}
+ else if(d.confirm){const s=P.sheet;const label=`${s.d} · ${s.t}`;let old=null;
+  if(P.moving){const a=P.appts.find(x=>x.id===P.moving);old=a.when;a.when=label;a.where=s.p;P.booked[a.id]=label;P.moving=null;}
   else book(s.svc,label,s.p);
   P.sheet=null;P.scr=null;P.tab='chat';P.unread=0;
-  push({t:'out',x:`קבעתי ${SVC.find(x=>x.id===s.svc).name}: ${label}`,tm:now()});
-  push({t:'in',k:'txt',x:`התור נקבע ✓ ${s.svc==='blood'?'נשלח לך תזכורת בערב שלפני, עם הוראות הצום.':'נשלח לך תזכורת יום לפני.'}`,tm:now()});
+  push({t:'out',x:old?`הזזתי ${SVC.find(x=>x.id===s.svc).name} מ־${old} ל־${label}`:`קבעתי ${SVC.find(x=>x.id===s.svc).name}: ${label}`,tm:now()});
+  push({t:'in',k:'txt',x:`${old?'התור הוזז ✓ המועד הקודם בוטל.':'התור נקבע ✓'} ${s.svc==='blood'?'נשלח לך תזכורת בערב שלפני, עם הוראות הצום.':'נשלח לך תזכורת יום לפני.'}`,tm:now()});
  }
- else if(d.call){P.sheet=null;P.call=true;}
- else if(d.endcall!==undefined){P.call=false;
-  if(d.endcall==='1'){book('iron','יום ה׳ 24.12 · 09:00','מרפאת אחיות, גבעתיים');P.scr=null;P.tab='chat';P.unread=0;
+ else if(d.call){P.sheet=null;P.call=d.call==='1'?{}:{id:d.call};}
+ else if(d.endcall!==undefined){const cid=P.call.id;P.call=false;
+  if(d.endcall==='1'&&cid){const a=P.appts.find(x=>x.id===cid);const[w,wh]=MOVETO[cid];a.when=w;a.where=wh;a.st='tel';if(P.booked[cid])P.booked[cid]=w;P.scr=null;P.tab='chat';P.unread=0;
+   push({t:'in',k:'txt',x:`התור (${a.svc}) הוזז במוקד ל־${w} ✓<br>המועד הקודם בוטל, והמועד החדש מופיע ב״התורים שלי״.`,tm:now()});}
+  else if(d.endcall==='1'){book('iron','יום ה׳ 24.12 · 09:00','מרפאת אחיות, גבעתיים');P.scr=null;P.tab='chat';P.unread=0;
    push({t:'in',k:'txt',x:'התור לעירוי ברזל נקבע במוקד: יום ה׳ 24.12, 09:00, מרפאת האחיות ✓<br>הוא מופיע גם ב״התורים שלי״. נשלח תזכורת יום לפני.',tm:now()});}
  }
  else if(d.move){const a=P.appts.find(x=>x.id===d.move);
-  if(a.id==='iron'||a.id==='ortho'){P.sheet={k:'tel'};if(a.id==='ortho'){ptoast('תור אצל רופא מומחה מזיזים במוקד ‎*3555');P.sheet=null;}}
+  if(a.id==='iron'||a.id==='ortho'){P.sheet={k:'tel',id:a.id};}
   else{P.svc=a.id;P.moving=a.id;P.filter='all';P.scr='book';}}
  else if(d.cancel){P.sheet={k:'cancel',id:d.cancel};}
  else if(d.docancel){const a=P.appts.find(x=>x.id===d.docancel);a.st='x';delete P.booked[a.id];P.sheet=null;
@@ -536,20 +563,23 @@ const S0=()=>({delay:0,docIn:false,sentN:0,drawer:null,toast:null,q:'',undo:null
   {id:'call',k:'',tm:'16:20',src:'טלפון',h:'אמא של ליה חדד',x:'שאלה אם הרופא מתחיל היום ב־18:10. נענתה: כן, לפי פס המשמרת.',open:false}
  ]});
 let S=S0();
+const TMRW=['18:20','19:40','20:30'];
 const tm=t=>{const[h,m]=t.split(':').map(Number);return h*60+m};
 const ft=x=>`${String(Math.floor(x/60)).padStart(2,'0')}:${String(x%60).padStart(2,'0')}`;
-const PILL={w:['w','טרם הגיע'],a:['a','הגיע'],r:['r','בחדר'],f:['f','הסתיים'],l:['l','יאחר'],u:['u','דחוף · הגיע'],uw:['n','חלון דחוף']};
+const PILL={x:['x','לא הגיע'],w:['w','טרם הגיע'],a:['a','הגיע'],r:['r','בחדר'],f:['f','הסתיים'],l:['l','יאחר'],u:['u','דחוף · הגיע'],uw:['n','חלון דחוף']};
 function sRow(r,i){
- if(r.uw&&!r.n) return `<tr class="uw"><td class="t">${r.t}</td><td></td><td colspan="2"><b>חלון דחוף פנוי</b> · 5 דק׳ שמורות למקרים דחופים</td><td></td><td></td></tr>`;
+ if(r.uw&&!r.n) return `<tr class="uw"><td class="t">${r.t}</td><td></td><td colspan="2"><b>חלון דחוף פנוי</b> · 5 דק׳ שמורות למקרים דחופים</td><td></td><td class="act"><button class="uwb" data-uw="${r.t}">+ שיבוץ דחוף</button></td></tr>`;
  if(!r.n) return `<tr class="fr"><td class="t">${r.t}</td><td></td><td colspan="2"><button class="free" data-new="${i}">+ שעה פנויה · קביעת תור</button></td><td></td><td></td></tr>`;
- const est=r.st==='f'||r.st==='r'?'':ft(tm(r.t)+S.delay);
- const p=r.urg&&r.st!=='f'&&r.st!=='r'?['u','דחוף · '+(r.st==='w'?'טרם הגיע':'הגיע')]:PILL[r.st];
+ const done=r.st==='f'||r.st==='r'||r.st==='x';
+ const est=done?'':ft(tm(r.t)+S.delay);
+ const p=r.urg&&!done?['u','דחוף · '+(r.st==='w'?'טרם הגיע':'הגיע')]:PILL[r.st];
  let act='';
  if(r.st==='w'||r.st==='l'||r.st==='uw2') act=`<button data-st="${i}|a">סימון הגעה</button>`;
  else if(r.st==='a'||r.st==='u') act=`<button data-st="${i}|r">כניסה לחדר</button>`;
  else if(r.st==='r') act=`<button data-st="${i}|f">סיום</button>`;
+ if(r.st==='w'||r.st==='l') act+=`<button class="chg" data-edit="${i}" aria-label="הזזה או ביטול של התור של ${r.n}">שינוי</button>`;
  const hit=S.q&&r.n.includes(S.q);
- return `<tr class="s-${r.st==='u'?'a':r.st} ${r.urg&&r.st!=='f'?'urg':''}" ${S.q&&!hit?'style="opacity:.35"':''}><td class="t">${r.t}</td><td class="est ${S.delay&&est?'late':''}">${est}</td>
+ return `<tr class="s-${r.st==='u'?'a':r.st} ${r.urg&&!done?'urg':''} ${hit?'hit':''}" ${S.q&&!hit?'style="opacity:.35"':''}><td class="t">${r.t}</td><td class="est ${S.delay&&est?'late':''}">${est}</td>
   <td class="nm"><b>${r.n}</b> <small>· ${r.a} · ${r.r}</small></td><td><span class="pill ${p[0]}">${p[1]}</span></td>
   <td class="nt ${r.app?'app':''} ${r.urg?'u':''}">${r.note||''}</td><td class="act">${act}</td></tr>`;
 }
@@ -575,6 +605,24 @@ function sDrawer(){
   </form>
   <footer><button class="sbtn pri" data-usave="1">שמירה בתיק ושיבוץ</button><button class="sbtn" data-dclose="1">ביטול</button><small>יתועד: שירה · 16:38</small></footer></aside>`;
  }
+ if(d.k==='edit'){
+  const r=S.rows[d.i];
+  const today=S.rows.filter(x=>!x.n&&!x.uw).map(x=>[x.t,'היום '+x.t+' · שעה פנויה']);
+  const opts=[...today,...TMRW.map(t=>['מחר '+t,'מחר, יום ג׳ 22.12 · '+t])];
+  const tgt=d.to||'';
+  const sms=d.op==='move'&&tgt?`״התור של ${r.n} אצל ד״ר אבירם הוזז ל<b>${tgt.startsWith('מחר')?'מחר, יום ג׳ 22.12, '+tgt.slice(4):'היום, יום ב׳ 21.12, '+tgt}</b>. לשאלות: 09-7961234״`
+   :d.op==='cancel'?`״התור של ${r.n} היום ב־${r.t} אצל ד״ר אבירם בוטל. לקביעת תור חדש: באפליקציה או ב־09-7961234״`:'';
+  return `<div class="dscrim" data-dclose="1"></div><aside class="drawer" role="dialog" aria-modal="true" aria-labelledby="dh"><header><h2 id="dh">שינוי תור · ${r.t}</h2><button class="x" data-dclose="1" aria-label="סגירה">✕</button></header>
+  <form id="eform" novalidate>
+   <div class="who"><b>${r.n}</b> · ${r.a} · ${r.r}<br><small style="color:var(--m)">היום, יום ב׳ 21.12 · ${r.t} · ד״ר יואב אבירם</small></div>
+   <div class="f"><span class="l" style="font-weight:700;font-size:13.5px">מה לעשות?</span><div class="seg ed">${[['move','הזזה לשעה אחרת'],['cancel','ביטול התור'],['noshow','לא הגיע/ה']].map(([v,l])=>`<label><input type="radio" name="op" value="${v}" ${d.op===v?'checked':''}>${l}</label>`).join('')}</div>${e.op?`<div class="err">${e.op}</div>`:''}</div>
+   ${d.op==='move'?`<div class="f"><label class="l" for="eto">שעה חדשה</label><select id="eto" class="${e.to?'inv':''}"><option value="">בחרי שעה</option>${opts.map(([v,l])=>`<option value="${v}" ${tgt===v?'selected':''}>${l}</option>`).join('')}</select>${e.to?`<div class="err">${e.to}</div>`:''}<small style="color:var(--m);display:block;margin-top:4px">חלונות דחופים לא מוצגים: הם שמורים למקרים דחופים</small></div>`:''}
+   ${d.op==='cancel'?`<div class="f"><label class="l" for="ewhy">סיבה (לתיעוד בתיק)</label><select id="ewhy">${['ההורה ביקש לבטל','הילד/ה הבריא/ה','לא מגיעים, בלי סיבה','אחר'].map(x=>`<option ${d.why===x?'selected':''}>${x}</option>`).join('')}</select></div>`:''}
+   ${sms?`<div class="preview"><b>מסרון להורה:</b> ${sms}</div>`:''}
+   ${d.op==='noshow'?`<div class="preview">לא יישלח מסרון. יתועד בתיק של ${r.n}: לא הגיע/ה לתור ב־${r.t}. השורה נשארת ביומן, מסומנת ״לא הגיע״.</div>`:''}
+  </form>
+  <footer><button class="sbtn ${d.op==='cancel'?'red':'pri'}" data-esave="1">${d.op==='cancel'?'ביטול התור ושליחת מסרון':d.op==='noshow'?'סימון שלא הגיע/ה':'הזזת התור ושליחת מסרון'}</button><button class="sbtn" data-dclose="1">חזרה</button><small>יתועד: שירה · 16:38</small></footer></aside>`;
+ }
  if(d.k==='new'){
   const r=S.rows[d.i];
   return `<div class="dscrim" data-dclose="1"></div><aside class="drawer" role="dialog" aria-modal="true" aria-labelledby="dh"><header><h2 id="dh">קביעת תור · ${r.t}</h2><button class="x" data-dclose="1" aria-label="סגירה">✕</button></header>
@@ -589,6 +637,7 @@ function sDrawer(){
  }
 }
 function sRender(){
+ const tb0=$('#ss .tbl'),sc0=tb0?tb0.scrollTop:0;
  const waiting=S.rows.filter(r=>r.n&&(r.st==='w'||r.st==='a'||r.st==='l'||r.st==='u')).length;
  const arrived=S.rows.filter(r=>r.n&&(r.st==='a'||r.st==='u')).length;
  $('#ss').innerHTML=`<div class="bar"><span class="logo">זימון תורים</span><span class="crumbs">מרפאת ילדים תל מונד · יום ב׳ 21.12 · 16:38</span><span class="sp"></span>
@@ -602,14 +651,15 @@ function sRender(){
    <button class="sbtn red" data-urgent="1">+ פנייה דחופה</button>
   </div>
   <div class="work">
-   <section class="panel"><header><h2>יומן המשמרת</h2><div class="legend"><span><i style="width:10px;height:14px;border-radius:3px;background:#aab3bd;display:inline-block"></i>טרם הגיע</span><span><i style="width:10px;height:14px;border-radius:3px;background:var(--ok);display:inline-block"></i>הגיע</span><span><i style="width:10px;height:14px;border-radius:3px;background:var(--blu);display:inline-block"></i>בחדר</span><span><i style="width:10px;height:14px;border-radius:3px;background:var(--pur);display:inline-block"></i>יאחר</span><span><i style="width:10px;height:14px;border-radius:3px;background:var(--red);display:inline-block"></i>דחוף (מסגרת אדומה)</span><span><i style="width:10px;height:14px;border-radius:3px;border:1.5px dashed #e58a80;background:#fff4f3;display:inline-block"></i>חלון דחוף פנוי</span><span><i style="width:10px;height:14px;border-radius:3px;background:#0891b2;display:inline-block"></i>שעה פנויה לקביעה</span><span>שעה בכתום = משוער אחרי עיכוב</span></div></header>
-    <div class="tbl"><table class="day"><thead><tr><th style="width:62px">שעה</th><th style="width:70px">משוער</th><th>מטופל</th><th style="width:110px">מצב</th><th>הערה</th><th style="width:120px"></th></tr></thead><tbody>${S.rows.map(sRow).join('')}</tbody></table></div></section>
+   <section class="panel"><header><h2>יומן המשמרת</h2>${S.q&&!S.rows.some(r=>r.n&&r.n.includes(S.q))?`<span class="nores">לא נמצא ״${esc(S.q)}״ ביומן של היום</span>`:''}<div class="legend"><span><i style="width:10px;height:14px;border-radius:3px;background:#aab3bd;display:inline-block"></i>טרם הגיע</span><span><i style="width:10px;height:14px;border-radius:3px;background:var(--ok);display:inline-block"></i>הגיע</span><span><i style="width:10px;height:14px;border-radius:3px;background:var(--blu);display:inline-block"></i>בחדר</span><span><i style="width:10px;height:14px;border-radius:3px;background:var(--pur);display:inline-block"></i>יאחר</span><span><i style="width:10px;height:14px;border-radius:3px;background:var(--red);display:inline-block"></i>דחוף (מסגרת אדומה)</span><span><i style="width:10px;height:14px;border-radius:3px;border:1.5px dashed #e58a80;background:#fff4f3;display:inline-block"></i>חלון דחוף פנוי</span><span><i style="width:10px;height:14px;border-radius:3px;background:#0891b2;display:inline-block"></i>שעה פנויה לקביעה</span><span>שעה בכתום = משוער אחרי עיכוב</span></div></header>
+    <div class="tbl"><table class="day"><thead><tr><th style="width:62px">שעה</th><th style="width:70px">משוער</th><th>מטופל</th><th style="width:110px">מצב</th><th>הערה</th><th style="width:190px"></th></tr></thead><tbody>${S.rows.map(sRow).join('')}</tbody></table></div></section>
    <section class="panel"><header><h2>פניות ועדכונים</h2><span class="tag-b">${S.feed.filter(f=>f.open).length} פתוחות</span></header>
     <div class="feed">${S.feed.map(f=>`<div class="fi ${f.k} ${f.n?'new':''}" style="${f.open?'':'opacity:.6'}"><div class="h"><span>${f.src}</span><span>${f.tm}</span></div><b>${f.h}</b><p>${f.x}</p>${f.open&&f.btn?`<button class="sbtn ${f.k==='urg'?'red':''}" data-feed="${f.id}">${f.btn}</button>`:f.open?'':'<span class="tag-b">✓ טופל</span>'}</div>`).join('')}</div></section>
   </div>
   ${sDrawer()}
   ${S.toast?`<div class="stoast" role="status"><span>${S.toast}</span>${S.undo?'<button data-undo="1">ביטול הפעולה</button>':''}</div>`:''}`;
  S.feed.forEach(f=>f.n=false);
+ const tb1=$('#ss .tbl');if(tb1)tb1.scrollTop=sc0;
  fit();
 }
 let st2;function stoast(x,undo){S.toast=x;S.undo=undo||null;clearTimeout(st2);st2=setTimeout(()=>{S.toast=null;S.undo=null;sRender()},5000);}
@@ -622,7 +672,7 @@ $('#ss').addEventListener('click',e=>{
  if(d.dclose){S.drawer=null;S.errs={};}
  else if(d.docin){S.docIn=true;stoast('סומן שהרופא במרפאה. ההורים רואים: "הרופא במרפאה"');}
  else if(d.delay!==undefined){const prev=S.delay,v=+d.delay;if(v===prev)return;S.delay=v;
-  const n=S.rows.filter(r=>r.n&&r.st!=='f'&&r.st!=='r').length;S.sentN=n;
+  const n=S.rows.filter(r=>r.n&&r.st!=='f'&&r.st!=='r'&&r.st!=='x').length;S.sentN=n;
   stoast(v?`עיכוב של ${v} דק׳ נשלח ל־${n} הורים, עם המקום בתור והשעה המשוערת`:`עודכן "בזמן" ונשלח ל־${n} הורים`,()=>{S.delay=prev;S.sentN=prev?n:0;});
   if(v&&!S.replied){S.replied=true;setTimeout(()=>{const r=S.rows.find(x=>x.n==='איתי מזרחי');if(r.st==='w'){r.st='l';r.app=true;r.note='ענה באפליקציה: ״אגיע ב־18:50״';}
    S.feed.unshift({id:'itai',k:'app',tm:'16:41',src:'תשובה מהאפליקציה',h:'אבא של איתי מזרחי (18:30)',x:'״אגיע ב־18:50״. לפי הכלל שלכן, ייכנס אחרי שני תורים.',open:false,n:true});sRender();},3500);}
@@ -633,6 +683,19 @@ $('#ss').addEventListener('click',e=>{
  else if(d.feed==='mail'){S.drawer={k:'urg',mail:true,src:'מייל',n:'יואב שטרן',a:'4',g:'בן',x:'נפל על המרפק לפני כשעתיים, נפיחות (ראו תמונה)'};}
  else if(d.feed==='jump'){S.feed.find(f=>f.id==='jump').open=false;stoast('סומן שטופל');}
  else if(d.new!==undefined){S.drawer={k:'new',i:+d.new};}
+ else if(d.uw){S.drawer={k:'urg',src:'טלפון',g:'בן',as:'win',slot:d.uw};S.errs={};}
+ else if(d.edit!==undefined){S.drawer={k:'edit',i:+d.edit};S.errs={};}
+ else if(d.esave){readE();const D=S.drawer;S.errs={};
+  if(!D.op)S.errs.op='בחרי מה לעשות עם התור';else if(D.op==='move'&&!D.to)S.errs.to='בחרי שעה חדשה';
+  if(Object.keys(S.errs).length){sRender();return;}
+  const snap=JSON.parse(JSON.stringify(S.rows));const r=S.rows[D.i];const {n,t}=r;
+  const free=()=>{if(r.first)S.rows.splice(D.i,1);else S.rows[D.i]=r.uw?{t,uw:1}:{t};};
+  if(D.op==='noshow'){r.st='x';r.note='לא הגיע/ה · תועד 16:38 ע״י שירה';stoast(`${n} סומן/ה שלא הגיע/ה לתור ב־${t}`,()=>{S.rows=snap;});}
+  else if(D.op==='cancel'){free();stoast(`התור של ${n} (${t}) בוטל, השעה התפנתה ומסרון נשלח להורה`,()=>{S.rows=snap;});}
+  else if(D.to.startsWith('מחר')){free();stoast(`התור של ${n} הוזז ל${D.to}, והשעה ${t} התפנתה. מסרון נשלח להורה`,()=>{S.rows=snap;});}
+  else{const dst=S.rows.find(x=>x.t===D.to&&!x.n&&!x.uw);Object.assign(dst,{n:r.n,a:r.a,r:r.r,st:'w',urg:r.urg,note:`הוזז מ־${t} · מסרון נשלח`});free();
+   stoast(`התור של ${n} הוזז מ־${t} ל־${D.to}. מסרון נשלח להורה`,()=>{S.rows=snap;});}
+  S.drawer=null;}
  else if(d.usave){readU();const u=S.drawer;S.errs={};
   if(!u.n||!u.n.trim())S.errs.n='חסר שם הילד/ה';
   if(!u.as)S.errs.as='בחרי הערכת דחיפות, כדי שיהיה ברור לרופא מה הוחלט';
@@ -653,8 +716,11 @@ $('#ss').addEventListener('click',e=>{
  else return;
  sRender();
 });
-$('#ss').addEventListener('change',e=>{if(e.target.closest('#uform')){readU();const d=S.drawer;if(d.as)delete S.errs.as;if(d.n&&d.n.trim())delete S.errs.n;sRender();}});
-$('#ss').addEventListener('input',e=>{if(e.target.id==='sq'){S.q=e.target.value.trim();sRender();const s=$('#sq');s.focus();s.setSelectionRange(s.value.length,s.value.length);}});
+function readE(){const d=S.drawer;const op=document.querySelector('input[name=op]:checked');if(op)d.op=op.value;const to=$('#eto');if(to)d.to=to.value;const w=$('#ewhy');if(w)d.why=w.value;}
+$('#ss').addEventListener('change',e=>{if(e.target.closest('#eform')){readE();delete S.errs.op;if(S.drawer.to)delete S.errs.to;sRender();return;}
+ if(e.target.closest('#uform')){readU();const d=S.drawer;if(d.as)delete S.errs.as;if(d.n&&d.n.trim())delete S.errs.n;sRender();}});
+$('#ss').addEventListener('input',e=>{if(e.target.id==='sq'){S.q=e.target.value.trim();sRender();
+ const tb=$('#ss .tbl'),h=tb.querySelector('tr.hit');if(h){const k=$('#ss').getBoundingClientRect().width/1440;tb.scrollTop+=(h.getBoundingClientRect().top-tb.getBoundingClientRect().top)/k-50;}const s=$('#sq');s.focus();s.setSelectionRange(s.value.length,s.value.length);}});
 $('#sreset').addEventListener('click',()=>{S=S0();sRender();});
 function fit(){const w=$('#sfit').clientWidth;const k=Math.min(1,w/1440);const ss=$('#ss');ss.style.transform=`scale(${k})`;$('#sfit').style.height=(900*k)+'px';}
 const ro=new ResizeObserver(fit);ro.observe($('#sfit'));
